@@ -6,6 +6,10 @@ import { getPacks, packBpmRange } from "@/data/packs";
 import { MOOD_OPTIONS } from "@/lib/catalogue";
 import type { Pack } from "@/types";
 
+const UNTITLED_STREAM_URL =
+  import.meta.env.VITE_UNTITLED_STREAM_URL ??
+  "https://untitled.stream/library/project/ctYqUIrTeQMvWQE98W7c9";
+
 const INITIAL_FILTERS: Filters = {
   type: "all",
   mood: "all",
@@ -68,6 +72,23 @@ export default function Catalogue() {
       title="Catalogue"
       description="Loops, prods & toplines — licences MP3, WAV, trackout ou exclusivité."
     >
+      <a
+        href={UNTITLED_STREAM_URL}
+        target="_blank"
+        rel="noreferrer noopener"
+        className="mb-10 flex flex-col items-start justify-between gap-3 rounded-2xl border border-ivoire/10 bg-key-gradient p-5 transition-colors hover:border-cuir-bright sm:flex-row sm:items-center"
+      >
+        <span className="text-sm text-ivoire">
+          <strong className="font-display uppercase tracking-wide text-cuir-bright">
+            Bibliothèque complète
+          </strong>{" "}
+          — toutes les loops de Naifos, en continu, sur untitled.stream
+        </span>
+        <span className="whitespace-nowrap font-display text-xs uppercase tracking-wide text-ivoire/70">
+          Écouter →
+        </span>
+      </a>
+
       <FiltersBar filters={filters} onChange={setFilters} moods={moods} keys={keys} bpmRange={bpmRange} />
 
       {!packs ? (

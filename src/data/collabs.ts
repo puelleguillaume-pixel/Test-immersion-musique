@@ -2,29 +2,187 @@ import type { Collab } from "@/types";
 import { supabase } from "@/lib/supabase";
 
 /**
- * Sourced from a screenshot of the "Chansons populaires" section of
- * https://genius.com/artists/Naifos, provided directly by the artist
- * (2026-08-15). This is a partial list — Genius shows an "Afficher toutes
- * les chansons" link, meaning more credits exist; add them here (or, once
- * a Supabase project is wired up, as rows in the `collabs` table) as they're
- * gathered.
+ * Two sources, merged:
  *
- * "BESOIN DE TOI" (feat. FAYV) is marked "(Non publié)" on Genius —
- * deliberately left out of this public wall until the artist decides to
- * announce it. Release years weren't visible in the screenshot, so `year`
- * is left unset rather than guessed.
+ * 1. A screenshot of the "Chansons populaires" section of
+ *    https://genius.com/artists/Naifos, provided directly by the artist
+ *    (2026-08-15) — kept for the four tracks below not covered by source 2:
+ *    Kaneki, Niro "Tous les jours", Yaro, Béné (FRA). No release year was
+ *    visible for these, so `year` is left unset rather than guessed.
+ * 2. A fuller, dated discography researched across Deezer/Qobuz/Apple
+ *    Music/YouTube composer/producer credits, provided by the artist
+ *    (2026-12-12) — used for everything else, including richer co-writer
+ *    credit text. That research is itself caveated as non-exhaustive (no
+ *    official full discography page exists), so more may surface later.
+ *
+ * Naifos flagged "Biff pas d'love", "Oublie-moi" and "Grands ensembles" as
+ * his top credits — ordered first so they lead the wall.
  */
 export const collabs: Collab[] = [
   {
-    id: "c1",
+    id: "c-biff",
+    artist: "Bouss",
+    track: "Biff pas d'love",
+    year: 2025,
+    role: "Production & composition (avec Neits)",
+    accent: ["#e21f26", "#08070a"],
+    verified: true,
+  },
+  {
+    id: "c-oublie-moi",
+    artist: "Emkal",
+    track: "Oublie-moi",
+    year: 2022,
+    role: "Composition (avec Nehzia)",
+    accent: ["#8a97ab", "#08070a"],
+    verified: true,
+  },
+  {
+    id: "c-grands-ensembles",
     artist: "Ninho",
     track: "Grands ensembles",
-    role: "Production",
+    year: 2023,
+    role: "Composition (avec Hufel, P2Wider) · album NI",
     accent: ["#b3161c", "#08070a"],
     verified: true,
   },
   {
-    id: "c2",
+    id: "c-oublie-moi-remix",
+    artist: "Emkal & Ardian Bujupi",
+    track: "Oublie-moi (Remix)",
+    year: 2022,
+    role: "Composition & production",
+    accent: ["#18161c", "#5b6b82"],
+    verified: true,
+  },
+  {
+    id: "c-softo-intro",
+    artist: "Softo",
+    track: "Intro",
+    year: 2023,
+    role: "Composition (avec Bankai) · album Instinct",
+    accent: ["#5b6b82", "#111014"],
+    verified: true,
+  },
+  {
+    id: "c-softo-mortel",
+    artist: "Softo",
+    track: "Mortel",
+    year: 2023,
+    role: "Composition (avec Bankai, Nostra) · album Instinct",
+    accent: ["#111014", "#b3161c"],
+    verified: true,
+  },
+  {
+    id: "c-softo-million",
+    artist: "Softo",
+    track: "Million D'euros",
+    year: 2023,
+    role: "Composition (avec Bankai) · album Instinct",
+    accent: ["#5b6b82", "#18161c"],
+    verified: true,
+  },
+  {
+    id: "c-alrima-bobo",
+    artist: "Alrima",
+    track: "Bobo",
+    year: 2024,
+    role: "Composition (avec Théo Well, Bate)",
+    accent: ["#b3161c", "#5b6b82"],
+    verified: true,
+  },
+  {
+    id: "c-yaro-cvagagner",
+    artist: "Dr. Yaro & La Folie",
+    track: "Ca Va Aller",
+    year: 2024,
+    role: "Composition (avec Sousa, Fernand, Keto)",
+    accent: ["#8a97ab", "#18161c"],
+    verified: true,
+  },
+  {
+    id: "c-fayv-peu-de-temps",
+    artist: "FAYV",
+    track: "Peu De Temps Après",
+    year: 2024,
+    role: "Composition · album MONÊRÊS",
+    accent: ["#e21f26", "#18161c"],
+    verified: true,
+  },
+  {
+    id: "c-fayv-besoin-de-toi",
+    artist: "FAYV feat. Jul",
+    track: "Besoin De Toi",
+    year: 2024,
+    role: "Composition · album MONÊRÊS",
+    accent: ["#f4efe6", "#6e0f14"],
+    verified: true,
+  },
+  {
+    id: "c-fayv-dans-le-noir",
+    artist: "FAYV feat. YL",
+    track: "Dans Le Noir",
+    year: 2024,
+    role: "Composition · album MONÊRÊS",
+    accent: ["#18161c", "#e21f26"],
+    verified: true,
+  },
+  {
+    id: "c-niro-everyday",
+    artist: "Niro",
+    track: "Everyday",
+    year: 2025,
+    role: "Composition · album HAYATI",
+    accent: ["#b3161c", "#111014"],
+    verified: true,
+  },
+  {
+    id: "c-niro-plus-pareil",
+    artist: "Niro feat. Gazo",
+    track: "Plus pareil",
+    year: 2025,
+    role: "Composition · album HAYATI",
+    accent: ["#e21f26", "#5b6b82"],
+    verified: true,
+  },
+  {
+    id: "c-houdi-medicament",
+    artist: "HOUDI & Anyme023",
+    track: "Médicament",
+    year: 2026,
+    role: "Composition (avec PushK, Giovanni, Loup Millon)",
+    accent: ["#5b6b82", "#e21f26"],
+    verified: true,
+  },
+  {
+    id: "c-romsii-papillon",
+    artist: "Romsii feat. Moha MMZ",
+    track: "Papillon",
+    year: 2026,
+    role: "Production (avec PushK, Giovanni, Loup Millon)",
+    accent: ["#8a97ab", "#6e0f14"],
+    verified: true,
+  },
+  {
+    id: "c-niro-rania",
+    artist: "Niro",
+    track: "Rania",
+    year: 2026,
+    role: "Composition (avec Ryuk)",
+    accent: ["#b3161c", "#8a97ab"],
+    verified: true,
+  },
+  {
+    id: "c-mauvais-etat",
+    artist: "Naifos, YZY & Akira",
+    track: "Mauvais état",
+    year: 2026,
+    role: "Artiste · 3 versions (trap, acoustique, afrohouse)",
+    accent: ["#e21f26", "#f4efe6"],
+    verified: true,
+  },
+  {
+    id: "c-jules-cesar",
     artist: "Kaneki",
     track: "Jules César",
     role: "Production",
@@ -32,31 +190,7 @@ export const collabs: Collab[] = [
     verified: true,
   },
   {
-    id: "c3",
-    artist: "HOUDI & Anyme023",
-    track: "Médicament",
-    role: "Production",
-    accent: ["#e21f26", "#18161c"],
-    verified: true,
-  },
-  {
-    id: "c4",
-    artist: "Emkal",
-    track: "Oblie-moi",
-    role: "Production",
-    accent: ["#8a97ab", "#08070a"],
-    verified: true,
-  },
-  {
-    id: "c5",
-    artist: "Emkal",
-    track: "Oblie-moi (Remix)",
-    role: "Production",
-    accent: ["#18161c", "#5b6b82"],
-    verified: true,
-  },
-  {
-    id: "c6",
+    id: "c-tous-les-jours",
     artist: "Niro",
     track: "Tous les jours",
     role: "Production",
@@ -64,15 +198,7 @@ export const collabs: Collab[] = [
     verified: true,
   },
   {
-    id: "c7",
-    artist: "Niro",
-    track: "Plus pareil",
-    role: "Production",
-    accent: ["#e21f26", "#08070a"],
-    verified: true,
-  },
-  {
-    id: "c8",
+    id: "c-lundi",
     artist: "Yaro",
     track: "Lundi",
     role: "Production",
@@ -80,7 +206,7 @@ export const collabs: Collab[] = [
     verified: true,
   },
   {
-    id: "c9",
+    id: "c-marbella",
     artist: "Béné (FRA)",
     track: "Marbella",
     role: "Production",

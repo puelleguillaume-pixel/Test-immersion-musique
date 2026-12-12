@@ -46,6 +46,7 @@ Voir `.env.example`. Rien n'est obligatoire pour développer en local :
 | `VITE_CHECKOUT_WEBHOOK_URL` | URL du webhook Apps Script qui crée la session de paiement (Stripe recommandé) et déclenche l'email avec le lien de téléchargement. Contrat : `POST { email, items, total } → { url }`. |
 | `VITE_CONTACT_WEBHOOK_URL` | URL du webhook Apps Script pour le formulaire de contact/booking. Contrat : `POST { name, email, subject, message } → 200 OK`. |
 | `VITE_INSTAGRAM_HANDLE`, `VITE_GENIUS_URL` | Liens affichés en footer/contact. |
+| `VITE_UNTITLED_STREAM_URL` | Lien vers la bibliothèque de loops de Naifos sur untitled.stream — affiché en footer et en bannière sur `/catalogue`. |
 
 ## Supabase
 
@@ -88,21 +89,22 @@ ou un nouveau BPM est immédiatement filtrable sans toucher au code.
 
 ## ⚠️ Données de démonstration restantes
 
-`src/data/collabs.ts` contient désormais les vraies collaborations (9 morceaux — Ninho, Kaneki,
-HOUDI & Anyme023, Emkal ×2, Niro ×2, Yaro, Béné (FRA)), fournies par l'artiste depuis la page
-<https://genius.com/artists/Naifos>. C'est une liste **partielle** — Genius affiche "Afficher
-toutes les chansons de Naifos", donc il y en a d'autres à ajouter au fil de l'eau. Les années de
-sortie n'étaient pas visibles sur la capture fournie, donc `year` est volontairement laissé vide
-plutôt que deviné (le champ est optionnel, l'UI l'affiche seulement quand il est renseigné).
-*"BESOIN DE TOI"* (feat. FAYV) est marqué *(Non publié)* sur Genius et n'a délibérément pas été
-ajouté — à inclure quand l'artiste décide de l'annoncer.
+`src/data/collabs.ts` contient 22 crédits compositeur/producteur (+ "Mauvais état", son propre
+titre en tant qu'artiste), fournis directement par l'artiste en deux temps : une capture d'écran
+de <https://genius.com/artists/Naifos> pour 4 titres (Kaneki, Niro "Tous les jours", Yaro, Béné
+(FRA) — années inconnues, `year` reste vide plutôt que deviné), puis une recherche plus complète
+sourcée Deezer/Qobuz/Apple Music/YouTube pour le reste, années incluses. Cette seconde source est
+elle-même non exhaustive (pas de page officielle listant toute la discographie), donc la liste
+peut encore grandir. Les trois "top crédits" signalés par l'artiste (Bouss "Biff pas d'love",
+Emkal "Oublie-moi", Ninho "Grands ensembles") sont placés en tête du tableau pour passer en
+premier dans le mur des collabs et dans son aperçu sur la page d'accueil.
 
-La page Collabs affiche ces 9 morceaux dans un carrousel 3D en CSS pur
-(`src/components/ui/image-stream-hero.tsx`). Les vraies pochettes Genius ne nous appartiennent
-pas et ne sont pas redistribuables sans l'accord de l'ayant droit, donc chaque carte y est un
-dégradé généré à partir de la couleur d'accent du morceau (`src/lib/coverPlaceholder.ts`) plutôt
-qu'une image copiée depuis Genius. À remplacer par les vraies pochettes si l'artiste a les droits
-de les afficher.
+La page Collabs affiche ces morceaux dans un carrousel 3D en CSS pur
+(`src/components/ui/image-stream-hero.tsx`). Les vraies pochettes ne nous appartiennent pas et ne
+sont pas redistribuables sans l'accord de l'ayant droit, donc chaque carte y est un dégradé généré
+à partir de la couleur d'accent du morceau (`src/lib/coverPlaceholder.ts`) plutôt qu'une image
+copiée depuis une plateforme de streaming. À remplacer par les vraies pochettes si l'artiste a les
+droits de les afficher.
 
 ### Composants au format shadcn
 

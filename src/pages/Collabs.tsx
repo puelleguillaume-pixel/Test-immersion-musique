@@ -35,7 +35,7 @@ export default function Collabs() {
         >
           <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-cuir-bright">
-              {seedCollabs.length} crédits Genius
+              {seedCollabs.length} crédits compositeur / producteur
             </p>
             <h1 className="max-w-lg font-display text-3xl font-semibold leading-tight text-ivoire sm:text-4xl">
               Le piano de Naifos, dans les prods des autres.
@@ -60,7 +60,8 @@ export default function Collabs() {
         )}
 
         <p className="mt-12 text-center text-sm text-brume-soft">
-          Crédits complets et à jour sur{" "}
+          Crédits sourcés depuis Genius, Deezer, Qobuz et Apple Music — pas de page officielle qui
+          liste toute la discographie, donc il peut en manquer. Page artiste sur{" "}
           <a href={GENIUS_URL} target="_blank" rel="noreferrer noopener" className="text-cuir-bright hover:underline">
             Genius
           </a>

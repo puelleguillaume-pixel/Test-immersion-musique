@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 
 const instagram = import.meta.env.VITE_INSTAGRAM_HANDLE ?? "__naifos";
 const genius = import.meta.env.VITE_GENIUS_URL ?? "https://genius.com/artists/Naifos";
+const untitledStream =
+  import.meta.env.VITE_UNTITLED_STREAM_URL ??
+  "https://untitled.stream/library/project/ctYqUIrTeQMvWQE98W7c9";
 
 export function Footer() {
   return (
@@ -43,6 +46,16 @@ export function Footer() {
             <li>
               <a href={genius} target="_blank" rel="noreferrer noopener" className="hover:text-cuir-bright">
                 Genius — crédits
+              </a>
+            </li>
+            <li>
+              <a
+                href={untitledStream}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="hover:text-cuir-bright"
+              >
+                untitled.stream — toutes les loops
               </a>
             </li>
           </ul>
