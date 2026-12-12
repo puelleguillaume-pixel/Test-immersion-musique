@@ -21,12 +21,12 @@
   }
 
   body {
-    background-color: #08070a;
+    background-color: #0a0e15;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: #e21f26;
+    background: #ea2630;
     color: #f4efe6;
   }
 
@@ -34,14 +34,14 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #08070a;
+    background: #0a0e15;
   }
   ::-webkit-scrollbar-thumb {
     background: #2a2730;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #b3161c;
+    background: #b31620;
   }
 }
 

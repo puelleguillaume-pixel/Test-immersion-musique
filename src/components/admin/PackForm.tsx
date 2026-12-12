@@ -28,8 +28,8 @@ export function PackForm({ pack, onSaved, onCancel }: PackFormProps) {
   const [key, setKey] = useState(pack?.key ?? "C min");
   const [mood, setMood] = useState<Mood[]>(pack?.mood ?? []);
   const [tags, setTags] = useState(pack?.tags.join(", ") ?? "");
-  const [gradientA, setGradientA] = useState(pack?.coverGradient[0] ?? "#b3161c");
-  const [gradientB, setGradientB] = useState(pack?.coverGradient[1] ?? "#08070a");
+  const [gradientA, setGradientA] = useState(pack?.coverGradient[0] ?? "#b31620");
+  const [gradientB, setGradientB] = useState(pack?.coverGradient[1] ?? "#0a0e15");
   const [durationSec, setDurationSec] = useState(pack?.durationSec ?? 120);
   const [prices, setPrices] = useState(pricesFromLicenses(pack?.licenses));
   const [audioFile, setAudioFile] = useState<File | null>(null);

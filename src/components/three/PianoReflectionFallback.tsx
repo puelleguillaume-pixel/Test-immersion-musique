@@ -22,7 +22,7 @@ export function PianoReflectionFallback() {
                 left: `${(k.x / span) * 100}%`,
                 width: k.kind === "black" ? "5%" : "8.5%",
                 height: k.kind === "black" ? "62%" : "100%",
-                background: k.kind === "accent" ? "#e21f26" : k.kind === "black" ? "#0b0a0d" : "#f4efe6",
+                background: k.kind === "accent" ? "#ea2630" : k.kind === "black" ? "#0b0a0d" : "#f4efe6",
                 opacity: 0.25,
                 zIndex: k.kind === "black" ? 2 : 1,
               }}
@@ -46,7 +46,7 @@ export function PianoReflectionFallback() {
                 left: `${(k.x / span) * 100}%`,
                 width: k.kind === "black" ? "5%" : "8.5%",
                 height: k.kind === "black" ? "62%" : "100%",
-                background: k.kind === "accent" ? "#e21f26" : k.kind === "black" ? "#0b0a0d" : "#f4efe6",
+                background: k.kind === "accent" ? "#ea2630" : k.kind === "black" ? "#0b0a0d" : "#f4efe6",
                 zIndex: k.kind === "black" ? 2 : 1,
               }}
             />

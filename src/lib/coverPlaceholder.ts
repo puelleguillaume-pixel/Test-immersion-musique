@@ -21,10 +21,10 @@ export function coverPlaceholder(colorA: string, colorB: string, label: string):
     <rect width="480" height="480" fill="url(#g)"/>
     <g opacity="0.85">
       <rect x="34" y="30" width="10" height="46" fill="#f4efe6"/>
-      <rect x="48" y="30" width="10" height="46" fill="#08070a"/>
+      <rect x="48" y="30" width="10" height="46" fill="#0a0e15"/>
       <rect x="62" y="30" width="10" height="46" fill="#f4efe6"/>
-      <rect x="76" y="30" width="10" height="46" fill="#e21f26"/>
-      <rect x="90" y="30" width="10" height="46" fill="#08070a"/>
+      <rect x="76" y="30" width="10" height="46" fill="#ea2630"/>
+      <rect x="90" y="30" width="10" height="46" fill="#0a0e15"/>
     </g>
     <text x="34" y="430" font-family="ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="#f4efe6">${safeLabel}</text>
   </svg>`;

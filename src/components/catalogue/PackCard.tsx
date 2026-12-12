@@ -38,7 +38,7 @@ export function PackCard({ pack, index }: { pack: Pack; index: number }) {
               <span
                 key={i}
                 className="h-full w-2 rounded-sm"
-                style={{ background: i === 2 ? "#e21f26" : i % 2 === 0 ? "#f4efe6" : "#0b0a0d" }}
+                style={{ background: i === 2 ? "#ea2630" : i % 2 === 0 ? "#f4efe6" : "#0b0a0d" }}
               />
             ))}
           </motion.div>

@@ -83,7 +83,7 @@ export function InteractivePiano() {
                 onPointerDown={() => trigger(id, n.note, n.octave)}
                 animate={{
                   y: isPressed ? 6 : 0,
-                  backgroundColor: isPressed ? (isAccent ? "#e21f26" : "#d9cfc0") : "#f4efe6",
+                  backgroundColor: isPressed ? (isAccent ? "#ea2630" : "#d9cfc0") : "#f4efe6",
                 }}
                 transition={{ duration: 0.08 }}
                 className={cn(
@@ -115,7 +115,7 @@ export function InteractivePiano() {
                 onPointerDown={() => trigger(id, n.note, n.octave)}
                 animate={{
                   y: isPressed ? 5 : 0,
-                  backgroundColor: isPressed ? "#e21f26" : "#0b0a0d",
+                  backgroundColor: isPressed ? "#ea2630" : "#0b0a0d",
                 }}
                 transition={{ duration: 0.08 }}
                 className="absolute top-0 z-10 h-[62%] rounded-b-md border border-black/40 shadow-lg"

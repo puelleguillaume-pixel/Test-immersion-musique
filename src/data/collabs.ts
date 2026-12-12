@@ -25,7 +25,7 @@ export const collabs: Collab[] = [
     track: "Biff pas d'love",
     year: 2025,
     role: "Production & composition (avec Neits)",
-    accent: ["#e21f26", "#08070a"],
+    accent: ["#ea2630", "#0a0e15"],
     verified: true,
   },
   {
@@ -34,7 +34,7 @@ export const collabs: Collab[] = [
     track: "Oublie-moi",
     year: 2022,
     role: "Composition (avec Nehzia)",
-    accent: ["#8a97ab", "#08070a"],
+    accent: ["#7fa0c4", "#0a0e15"],
     verified: true,
   },
   {
@@ -43,7 +43,7 @@ export const collabs: Collab[] = [
     track: "Grands ensembles",
     year: 2023,
     role: "Composition (avec Hufel, P2Wider) · album NI",
-    accent: ["#b3161c", "#08070a"],
+    accent: ["#b31620", "#0a0e15"],
     verified: true,
   },
   {
@@ -52,7 +52,7 @@ export const collabs: Collab[] = [
     track: "Oublie-moi (Remix)",
     year: 2022,
     role: "Composition & production",
-    accent: ["#18161c", "#5b6b82"],
+    accent: ["#242f40", "#5e7fa3"],
     verified: true,
   },
   {
@@ -61,7 +61,7 @@ export const collabs: Collab[] = [
     track: "Intro",
     year: 2023,
     role: "Composition (avec Bankai) · album Instinct",
-    accent: ["#5b6b82", "#111014"],
+    accent: ["#5e7fa3", "#1a2433"],
     verified: true,
   },
   {
@@ -70,7 +70,7 @@ export const collabs: Collab[] = [
     track: "Mortel",
     year: 2023,
     role: "Composition (avec Bankai, Nostra) · album Instinct",
-    accent: ["#111014", "#b3161c"],
+    accent: ["#1a2433", "#b31620"],
     verified: true,
   },
   {
@@ -79,7 +79,7 @@ export const collabs: Collab[] = [
     track: "Million D'euros",
     year: 2023,
     role: "Composition (avec Bankai) · album Instinct",
-    accent: ["#5b6b82", "#18161c"],
+    accent: ["#5e7fa3", "#242f40"],
     verified: true,
   },
   {
@@ -88,7 +88,7 @@ export const collabs: Collab[] = [
     track: "Bobo",
     year: 2024,
     role: "Composition (avec Théo Well, Bate)",
-    accent: ["#b3161c", "#5b6b82"],
+    accent: ["#b31620", "#5e7fa3"],
     verified: true,
   },
   {
@@ -97,7 +97,7 @@ export const collabs: Collab[] = [
     track: "Ca Va Aller",
     year: 2024,
     role: "Composition (avec Sousa, Fernand, Keto)",
-    accent: ["#8a97ab", "#18161c"],
+    accent: ["#7fa0c4", "#242f40"],
     verified: true,
   },
   {
@@ -106,7 +106,7 @@ export const collabs: Collab[] = [
     track: "Peu De Temps Après",
     year: 2024,
     role: "Composition · album MONÊRÊS",
-    accent: ["#e21f26", "#18161c"],
+    accent: ["#ea2630", "#242f40"],
     verified: true,
   },
   {
@@ -124,7 +124,7 @@ export const collabs: Collab[] = [
     track: "Dans Le Noir",
     year: 2024,
     role: "Composition · album MONÊRÊS",
-    accent: ["#18161c", "#e21f26"],
+    accent: ["#242f40", "#ea2630"],
     verified: true,
   },
   {
@@ -133,7 +133,7 @@ export const collabs: Collab[] = [
     track: "Everyday",
     year: 2025,
     role: "Composition · album HAYATI",
-    accent: ["#b3161c", "#111014"],
+    accent: ["#b31620", "#1a2433"],
     verified: true,
   },
   {
@@ -142,7 +142,7 @@ export const collabs: Collab[] = [
     track: "Plus pareil",
     year: 2025,
     role: "Composition · album HAYATI",
-    accent: ["#e21f26", "#5b6b82"],
+    accent: ["#ea2630", "#5e7fa3"],
     verified: true,
   },
   {
@@ -151,7 +151,7 @@ export const collabs: Collab[] = [
     track: "Médicament",
     year: 2026,
     role: "Composition (avec PushK, Giovanni, Loup Millon)",
-    accent: ["#5b6b82", "#e21f26"],
+    accent: ["#5e7fa3", "#ea2630"],
     verified: true,
   },
   {
@@ -160,7 +160,7 @@ export const collabs: Collab[] = [
     track: "Papillon",
     year: 2026,
     role: "Production (avec PushK, Giovanni, Loup Millon)",
-    accent: ["#8a97ab", "#6e0f14"],
+    accent: ["#7fa0c4", "#6e0f14"],
     verified: true,
   },
   {
@@ -169,7 +169,7 @@ export const collabs: Collab[] = [
     track: "Rania",
     year: 2026,
     role: "Composition (avec Ryuk)",
-    accent: ["#b3161c", "#8a97ab"],
+    accent: ["#b31620", "#7fa0c4"],
     verified: true,
   },
   {
@@ -178,7 +178,7 @@ export const collabs: Collab[] = [
     track: "Mauvais état",
     year: 2026,
     role: "Artiste · 3 versions (trap, acoustique, afrohouse)",
-    accent: ["#e21f26", "#f4efe6"],
+    accent: ["#ea2630", "#f4efe6"],
     verified: true,
   },
   {
@@ -186,7 +186,7 @@ export const collabs: Collab[] = [
     artist: "Kaneki",
     track: "Jules César",
     role: "Production",
-    accent: ["#5b6b82", "#111014"],
+    accent: ["#5e7fa3", "#1a2433"],
     verified: true,
   },
   {
@@ -194,7 +194,7 @@ export const collabs: Collab[] = [
     artist: "Niro",
     track: "Tous les jours",
     role: "Production",
-    accent: ["#b3161c", "#5b6b82"],
+    accent: ["#b31620", "#5e7fa3"],
     verified: true,
   },
   {
@@ -202,7 +202,7 @@ export const collabs: Collab[] = [
     artist: "Yaro",
     track: "Lundi",
     role: "Production",
-    accent: ["#5b6b82", "#18161c"],
+    accent: ["#5e7fa3", "#242f40"],
     verified: true,
   },
   {
@@ -210,7 +210,7 @@ export const collabs: Collab[] = [
     artist: "Béné (FRA)",
     track: "Marbella",
     role: "Production",
-    accent: ["#f4efe6", "#08070a"],
+    accent: ["#f4efe6", "#0a0e15"],
     verified: true,
   },
 ];
@@ -234,7 +234,7 @@ function rowToCollab(row: CollabRow): Collab {
     track: row.track,
     year: row.year ?? undefined,
     role: row.role,
-    accent: [row.accent[0] ?? "#5b6b82", row.accent[1] ?? "#08070a"],
+    accent: [row.accent[0] ?? "#5e7fa3", row.accent[1] ?? "#0a0e15"],
     geniusUrl: row.genius_url ?? undefined,
     audioUrl: row.audio_url ?? undefined,
     verified: row.verified,

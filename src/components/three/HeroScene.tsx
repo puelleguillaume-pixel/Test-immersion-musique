@@ -6,11 +6,11 @@ interface HeroSceneProps {
   reducedMotion: boolean;
 }
 
-const NOIR = 0x08070a;
+const NOIR = 0x0a0e15;
 const IVOIRE = 0xf4efe6;
-const CUIR = 0xe21f26;
+const CUIR = 0xea2630;
 const CUIR_DEEP = 0x6e0f14;
-const BRUME = 0x5b6b82;
+const BRUME = 0x5e7fa3;
 
 /**
  * Full-screen Three.js hero: two mirrored rows of stylised piano keys — a
@@ -28,7 +28,7 @@ export function HeroScene({ reducedMotion }: HeroSceneProps) {
     if (!mount) return;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(NOIR, 0.045);
+    scene.fog = new THREE.FogExp2(NOIR, 0.035);
 
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     camera.position.set(0, 0.6, 9);
@@ -40,10 +40,10 @@ export function HeroScene({ reducedMotion }: HeroSceneProps) {
     mount.appendChild(renderer.domElement);
 
     // -- lighting: warm red key light + cool blue-gray fill, cinematic contrast
-    const ambient = new THREE.AmbientLight(0x1a1c22, 1.1);
-    const redLight = new THREE.PointLight(CUIR, 22, 20, 2);
+    const ambient = new THREE.AmbientLight(0x27384a, 1.3);
+    const redLight = new THREE.PointLight(CUIR, 24, 20, 2);
     redLight.position.set(-4, 2, 4);
-    const blueLight = new THREE.PointLight(BRUME, 14, 22, 2);
+    const blueLight = new THREE.PointLight(BRUME, 20, 24, 2);
     blueLight.position.set(5, -1, 3);
     const rim = new THREE.PointLight(IVOIRE, 6, 18, 2);
     rim.position.set(0, 3, -4);
@@ -101,12 +101,16 @@ export function HeroScene({ reducedMotion }: HeroSceneProps) {
     reflectGroup.rotation.x = 0.18;
     rootGroup.add(reflectGroup);
 
-    // reflective "floor" the keys sit on
-    const floorGeo = new THREE.PlaneGeometry(24, 24);
+    // reflective "floor" the keys sit on — kept semi-transparent (not a flat
+    // opaque wall) so the CSS color wash behind the canvas still reads
+    // through at the horizon instead of being blocked by a hard edge there.
+    const floorGeo = new THREE.PlaneGeometry(400, 400);
     const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x0d0b10,
-      roughness: 0.15,
-      metalness: 0.7,
+      color: 0x18222e,
+      roughness: 0.25,
+      metalness: 0.4,
+      transparent: true,
+      opacity: 0.55,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
@@ -170,8 +174,8 @@ export function HeroScene({ reducedMotion }: HeroSceneProps) {
           mesh.rotation.z = Math.sin(t * 0.9 + i * 0.6) * 0.035;
           mesh.position.y = Math.sin(t * 1.3 + i * 0.4) * 0.02;
         });
-        redLight.intensity = 20 + Math.sin(t * 0.7) * 4;
-        blueLight.intensity = 12 + Math.cos(t * 0.5) * 3;
+        redLight.intensity = 22 + Math.sin(t * 0.7) * 4;
+        blueLight.intensity = 18 + Math.cos(t * 0.5) * 4;
       }
 
       renderer.render(scene, camera);
