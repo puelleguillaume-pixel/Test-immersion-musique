@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { PianoVisual } from "@/components/three/PianoVisual";
+import { AnimatedPortrait } from "@/components/hero/AnimatedPortrait";
 import { InteractivePiano } from "@/components/piano/InteractivePiano";
 import { WaveformPlayer } from "@/components/catalogue/WaveformPlayer";
 import { PackCard } from "@/components/catalogue/PackCard";
@@ -21,9 +21,8 @@ export default function Home() {
     <div>
       {/* Hero */}
       <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-noir">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_95%_85%_at_28%_28%,rgba(94,127,163,0.85),transparent_68%),radial-gradient(ellipse_80%_70%_at_82%_48%,rgba(234,38,48,0.55),transparent_62%)]" />
-        <PianoVisual />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-noir from-10% via-noir/55 via-45% to-noir/15" />
+        <AnimatedPortrait />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-noir from-5% via-noir/60 via-40% to-noir/10" />
 
         <div className="relative z-10 px-6 pb-20 pt-40 sm:px-10 lg:px-16">
           <motion.p

@@ -49,11 +49,16 @@ export default {
           "0%, 100%": { transform: "translateY(0px)" },
           "50%": { transform: "translateY(-14px)" },
         },
+        kenburns: {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.09)" },
+        },
       },
       animation: {
         marquee: "marquee 28s linear infinite",
         pulseKey: "pulseKey 2.4s ease-in-out infinite",
         floatSlow: "floatSlow 7s ease-in-out infinite",
+        kenburns: "kenburns 24s ease-in-out infinite",
       },
     },
   },
