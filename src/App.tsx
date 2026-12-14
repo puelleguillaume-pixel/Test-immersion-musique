@@ -23,6 +23,14 @@ function RouteFallback() {
 export default function App() {
   const location = useLocation();
 
+  // Footer/nav links swap routes without a full page load, so the browser
+  // never resets scroll on its own — without this, navigating from the
+  // bottom of a long page (e.g. the footer) leaves the next page's view
+  // scrolled just as far down.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location.pathname]);
+
   // Some browsers (notably Safari/iOS) only fully unlock Web Audio on the
   // very first user gesture, and only if resume() is kicked off synchronously
   // within that gesture's handler. Doing it here — on literally the first
