@@ -65,7 +65,7 @@ export default function Collabs() {
           <a href={GENIUS_URL} target="_blank" rel="noreferrer noopener" className="text-cuir-bright hover:underline">
             Genius
           </a>
-          .
+          . Certifications vérifiées auprès du SNEP (snepmusique.com).
         </p>
       </Section>
     </div>

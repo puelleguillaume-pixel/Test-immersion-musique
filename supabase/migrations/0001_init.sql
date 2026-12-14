@@ -14,6 +14,7 @@ create table if not exists collabs (
   accent text[] not null default '{}',
   cover_url text,
   deezer_track_id bigint,
+  certification text check (certification in ('Or', 'Platine', 'Double Platine', 'Triple Platine', 'Diamant')),
   genius_url text,
   audio_url text,
   verified boolean not null default false,

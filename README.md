@@ -90,6 +90,27 @@ stocké. Si la fonction n'est pas joignable — `npm run dev` classique, ou un d
 onglet, pour que play fasse toujours quelque chose. Les deux chemins ont été vérifiés (`netlify dev`
 pour la lecture en direct, `npm run dev` seul pour le repli).
 
+### Certifications
+
+Quatre titres portent un badge de certification (`Collab.certification`, affiché par
+`CertificationBadge` sur la vignette et dans la modale du mur des collabs) :
+
+| Titre | Certification | Source |
+| --- | --- | --- |
+| Bouss — Biff pas d'love | Diamant | SNEP (vérifié) |
+| Ninho — Grands ensembles | Or | SNEP (vérifié) |
+| Kaneki feat. Ninho — Jules César | Or | SNEP (vérifié) |
+| Emkal — Oublie-moi | Or | Déclaré par l'artiste (France + export) |
+
+Les trois premières ont été vérifiées directement sur la base officielle du SNEP
+(snepmusique.com/les-certifications — recherche par artiste et titre, avec repli sur une
+recherche par artiste seul pour écarter les faux négatifs liés aux accents/apostrophes).
+"Oublie-moi" est affiché sur la confirmation directe de l'artiste ; ni la base SNEP ni les
+rapports Certifications Export du CNM n'en montraient trace au moment de la vérification
+(2026-12-14) — probablement une certification pas encore remontée publiquement. Aucun des 18
+autres titres du mur n'a de certification confirmée à ce jour (vérifié individuellement, par
+titre et par artiste seul).
+
 ### Composants au format shadcn
 
 `src/components/ui/` suit la convention shadcn (un composant = un fichier, style copié-collé plutôt

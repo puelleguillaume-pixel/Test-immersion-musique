@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Collab } from "@/types";
 import { beats, grooveEase } from "@/lib/tempo";
+import { CertificationBadge } from "./CertificationBadge";
 
 interface CollabTileProps {
   collab: Collab;
@@ -42,6 +43,12 @@ export function CollabTile({ collab, index, onHover, onSelect }: CollabTileProps
         />
       )}
       <div className="absolute inset-0 opacity-30 mix-blend-overlay bg-grain" />
+      {collab.certification && (
+        <CertificationBadge
+          certification={collab.certification}
+          className="absolute left-3 top-3 bg-noir/60 backdrop-blur"
+        />
+      )}
       <div
         className={
           showCover

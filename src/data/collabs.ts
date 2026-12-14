@@ -1,4 +1,4 @@
-import type { Collab } from "@/types";
+import type { Certification, Collab } from "@/types";
 import { supabase } from "@/lib/supabase";
 
 const DEEZER_COVER = (hash: string) =>
@@ -34,6 +34,17 @@ const DEEZER_COVER = (hash: string) =>
  * `deezerTrackId` values were looked up the same way as `coverUrl` (2026-12-14)
  * and double-checked against each entry's stored cover hash before being kept.
  * They power the play button's live preview fetch — see WaveformPlayer.tsx.
+ *
+ * `certification` (2026-12-14) : vérifié titre par titre sur la base officielle
+ * du SNEP (snepmusique.com/les-certifications), par artiste et par titre, avec
+ * repli sur une recherche par artiste seul pour écarter les faux négatifs liés
+ * à l'orthographe/aux accents. Trois titres confirmés ainsi : "Biff pas
+ * d'love" (Diamant), "Grands ensembles" (Or), "Jules César" (Or). Un
+ * quatrième, "Oublie-moi" (Or), est affiché sur confirmation directe de
+ * l'artiste (France + export) — aucune trace n'en a été trouvée dans la base
+ * SNEP ni dans les rapports Certifications Export du CNM au moment de la
+ * vérification, probablement parce qu'elle n'y est pas encore remontée.
+ * Aucun autre titre du mur n'a de certification confirmée à ce jour.
  */
 export const collabs: Collab[] = [
   {
@@ -45,6 +56,7 @@ export const collabs: Collab[] = [
     accent: ["#ea2630", "#0a0e15"],
     coverUrl: DEEZER_COVER("a85bdb619412f15341d589f18929b563"),
     deezerTrackId: 3420335871,
+    certification: "Diamant",
     verified: true,
   },
   {
@@ -56,6 +68,7 @@ export const collabs: Collab[] = [
     accent: ["#7fa0c4", "#0a0e15"],
     coverUrl: DEEZER_COVER("c82afe71d51f8220ccd96b53a533f07e"),
     deezerTrackId: 1902670787,
+    certification: "Or",
     verified: true,
   },
   {
@@ -67,6 +80,7 @@ export const collabs: Collab[] = [
     accent: ["#b31620", "#0a0e15"],
     coverUrl: DEEZER_COVER("7b49d51e89ff07824c8c62043775a2ab"),
     deezerTrackId: 2346119825,
+    certification: "Or",
     verified: true,
   },
   {
@@ -242,6 +256,7 @@ export const collabs: Collab[] = [
     accent: ["#5e7fa3", "#1a2433"],
     coverUrl: DEEZER_COVER("bd7fafcc3cdf4d4d695373f77cdcf170"),
     deezerTrackId: 1626014092,
+    certification: "Or",
     verified: true,
   },
   {
@@ -284,6 +299,7 @@ interface CollabRow {
   accent: string[];
   cover_url: string | null;
   deezer_track_id: number | null;
+  certification: Certification | null;
   genius_url: string | null;
   audio_url: string | null;
   verified: boolean;
@@ -299,6 +315,7 @@ function rowToCollab(row: CollabRow): Collab {
     accent: [row.accent[0] ?? "#5e7fa3", row.accent[1] ?? "#0a0e15"],
     coverUrl: row.cover_url ?? undefined,
     deezerTrackId: row.deezer_track_id ?? undefined,
+    certification: row.certification ?? undefined,
     geniusUrl: row.genius_url ?? undefined,
     audioUrl: row.audio_url ?? undefined,
     verified: row.verified,

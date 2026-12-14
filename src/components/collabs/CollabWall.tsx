@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import type { Collab } from "@/types";
 import { CollabTile } from "./CollabTile";
 import { WaveformPlayer } from "@/components/audio/WaveformPlayer";
+import { CertificationBadge } from "./CertificationBadge";
 import { beats, grooveEase } from "@/lib/tempo";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -64,7 +65,10 @@ export function CollabWall({ collabs }: { collabs: Collab[] }) {
                   {[selected.year, selected.role].filter(Boolean).join(" · ")}
                 </p>
                 <h3 className="mt-1 font-display text-2xl font-semibold text-ivoire">{selected.artist}</h3>
-                <p className="text-brume-pale">{selected.track}</p>
+                <div className="flex items-center gap-2">
+                  <p className="text-brume-pale">{selected.track}</p>
+                  {selected.certification && <CertificationBadge certification={selected.certification} />}
+                </div>
                 <WaveformPlayer
                   id={`collab-${selected.id}`}
                   audioUrl={selected.audioUrl}
