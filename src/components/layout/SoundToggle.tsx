@@ -1,46 +1,44 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { useAudioStore } from "@/state/audioStore";
-import { resumeAudio } from "@/lib/audioEngine";
+import { resumeAudio, playNote, noteToFreq } from "@/lib/audioEngine";
+import { beats } from "@/lib/tempo";
+
+// A short, moody arpeggio played on the same synth as the interactive piano
+// below — the one sound on the site that's actually Naifos' own instrument,
+// rather than a generic ambient drone with no tie to him.
+const MOTIF: Array<{ note: string; octave: number }> = [
+  { note: "C", octave: 4 },
+  { note: "D#", octave: 4 },
+  { note: "G", octave: 4 },
+  { note: "A#", octave: 4 },
+  { note: "C", octave: 5 },
+  { note: "A#", octave: 4 },
+  { note: "G", octave: 4 },
+  { note: "D#", octave: 4 },
+];
 
 /**
- * Permanently visible mute toggle for the ambient drone — audio never
+ * Permanently visible mute toggle for the ambient piano motif — audio never
  * autoplays; this is the only thing that can start it, per the brief.
  */
 export function SoundToggle() {
   const { ambientEnabled, toggleAmbient } = useAudioStore();
 
   useEffect(() => {
-    if (ambientEnabled) {
-      resumeAudio();
-      const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const gain = ctx.createGain();
-      gain.gain.value = 0;
-      gain.connect(ctx.destination);
+    if (!ambientEnabled) return;
+    resumeAudio();
 
-      const freqs = [55, 110.5, 164.8];
-      const oscs = freqs.map((f, i) => {
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.value = f;
-        const voiceGain = ctx.createGain();
-        voiceGain.gain.value = i === 0 ? 0.6 : 0.22;
-        osc.connect(voiceGain);
-        voiceGain.connect(gain);
-        osc.start();
-        return osc;
-      });
+    let step = 0;
+    const playStep = () => {
+      const { note, octave } = MOTIF[step % MOTIF.length];
+      playNote(noteToFreq(note, octave), 0.25);
+      step += 1;
+    };
 
-      gain.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 1.2);
-
-      return () => {
-        gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
-        setTimeout(() => {
-          oscs.forEach((o) => o.stop());
-          void ctx.close();
-        }, 500);
-      };
-    }
+    playStep();
+    const interval = setInterval(playStep, beats(1) * 1000);
+    return () => clearInterval(interval);
   }, [ambientEnabled]);
 
   return (
