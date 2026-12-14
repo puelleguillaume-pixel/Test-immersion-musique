@@ -30,6 +30,7 @@ create table if not exists collabs (
   year integer,
   role text not null,
   accent text[] not null default '{}',
+  cover_url text,
   genius_url text,
   audio_url text,
   verified boolean not null default false,

@@ -100,11 +100,15 @@ Emkal "Oublie-moi", Ninho "Grands ensembles") sont placés en tête du tableau p
 premier dans le mur des collabs et dans son aperçu sur la page d'accueil.
 
 La page Collabs affiche ces morceaux dans un carrousel 3D en CSS pur
-(`src/components/ui/image-stream-hero.tsx`). Les vraies pochettes ne nous appartiennent pas et ne
-sont pas redistribuables sans l'accord de l'ayant droit, donc chaque carte y est un dégradé généré
-à partir de la couleur d'accent du morceau (`src/lib/coverPlaceholder.ts`) plutôt qu'une image
-copiée depuis une plateforme de streaming. À remplacer par les vraies pochettes si l'artiste a les
-droits de les afficher.
+(`src/components/ui/image-stream-hero.tsx`), avec leurs vraies pochettes officielles : chaque
+`coverUrl` dans `src/data/collabs.ts` pointe directement sur le CDN d'images de Deezer (recherche
+via leur API publique, sans clé), donc ce sont des liens vers l'image telle que Deezer la sert —
+rien n'est copié ni réhébergé ici, comme n'importe quel embed. Un seul morceau ("Tous les jours")
+n'a pas de correspondance fiable trouvée et retombe sur le dégradé généré
+(`src/lib/coverPlaceholder.ts`) — même filet de sécurité si Deezer retire un jour une pochette
+(`onError` sur l'`<img>` dans `CollabTile`). Volontairement non stocké : l'URL d'extrait audio que
+l'API Deezer renvoie aussi, parce qu'elle expire au bout d'environ 15 minutes (lien signé) — la
+coder en dur aurait cassé la lecture peu après le déploiement.
 
 ### Composants au format shadcn
 

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import type { Collab } from "@/types";
 import { beats, grooveEase } from "@/lib/tempo";
@@ -10,6 +11,9 @@ interface CollabTileProps {
 }
 
 export function CollabTile({ collab, index, onHover, onSelect }: CollabTileProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const showCover = Boolean(collab.coverUrl) && !imgFailed;
+
   return (
     <motion.button
       type="button"
@@ -28,7 +32,23 @@ export function CollabTile({ collab, index, onHover, onSelect }: CollabTileProps
         background: `linear-gradient(155deg, ${collab.accent[0]}22, ${collab.accent[1]})`,
       }}
     >
+      {showCover && (
+        <img
+          src={collab.coverUrl}
+          alt=""
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+          className="absolute inset-0 h-full w-full scale-105 object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+      )}
       <div className="absolute inset-0 opacity-30 mix-blend-overlay bg-grain" />
+      <div
+        className={
+          showCover
+            ? "absolute inset-0 bg-gradient-to-t from-noir via-noir/35 to-transparent"
+            : "absolute inset-0"
+        }
+      />
       <div className="absolute inset-0 flex flex-col justify-end p-4">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ivoire/50">
           {[collab.year, collab.role].filter(Boolean).join(" · ")}

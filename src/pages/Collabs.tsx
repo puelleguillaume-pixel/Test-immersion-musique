@@ -10,11 +10,11 @@ const GENIUS_URL = import.meta.env.VITE_GENIUS_URL ?? "https://genius.com/artist
 
 // Decorative only (the corridor is aria-hidden), so it's fine for this to
 // run off the seed list rather than waiting on the async Supabase fetch
-// below — real cover art isn't ours to redistribute without the rights
-// holder's OK (see README), so each card is a gradient built from that
-// collab's own accent colors instead of a photo.
+// below. Uses each collab's real cover art (hotlinked Deezer CDN URLs, see
+// src/data/collabs.ts) where we have one; falls back to a generated
+// gradient card for the rare track without a confident match.
 const CORRIDOR_IMAGES = seedCollabs.map((c) => ({
-  src: coverPlaceholder(c.accent[0], c.accent[1], c.artist),
+  src: c.coverUrl ?? coverPlaceholder(c.accent[0], c.accent[1], c.artist),
   alt: `${c.artist} — ${c.track}`,
 }));
 

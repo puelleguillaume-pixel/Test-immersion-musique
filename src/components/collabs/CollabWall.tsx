@@ -52,8 +52,12 @@ export function CollabWall({ collabs }: { collabs: Collab[] }) {
               className="w-full max-w-md overflow-hidden rounded-2xl border border-ivoire/10 bg-noir-soft"
             >
               <div
-                className="h-28 w-full"
-                style={{ background: `linear-gradient(140deg, ${selected.accent[0]}, ${selected.accent[1]})` }}
+                className="h-40 w-full bg-cover bg-center"
+                style={{
+                  backgroundImage: selected.coverUrl
+                    ? `linear-gradient(to top, rgba(10,14,21,0.55), rgba(10,14,21,0)), url(${selected.coverUrl})`
+                    : `linear-gradient(140deg, ${selected.accent[0]}, ${selected.accent[1]})`,
+                }}
               />
               <div className="p-6">
                 <p className="font-mono text-xs uppercase tracking-[0.25em] text-cuir-bright">
