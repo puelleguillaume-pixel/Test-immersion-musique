@@ -1,3 +1,5 @@
+import { supabase } from "@/lib/supabase";
+
 export interface ContactPayload {
   name: string;
   email: string;
@@ -5,29 +7,18 @@ export interface ContactPayload {
   message: string;
 }
 
-function encodeForm(data: Record<string, string>): string {
-  return Object.keys(data)
-    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`)
-    .join("&");
-}
+const UNAVAILABLE_MESSAGE =
+  "Envoi indisponible pour le moment — écris plutôt sur Instagram ou Genius en attendant.";
 
 /**
- * Submits via Netlify's built-in form handling — no external service or API
- * key needed. Netlify intercepts this POST at the edge because of the
- * static mirror form in index.html (see the comment there), stores the
- * submission, and emails it per the site's Forms notification settings in
- * the Netlify dashboard.
+ * Inserts straight into the `contact_messages` table (see
+ * supabase/migrations/0002_contact_messages.sql). Row-level security lets
+ * the anon key insert only — never read, update or delete — so a visitor
+ * can submit a message but never see anyone else's.
  */
 export async function sendContactMessage(payload: ContactPayload): Promise<void> {
-  const res = await fetch("/", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: encodeForm({ "form-name": "booking", "bot-field": "", ...payload }),
-  });
+  if (!supabase) throw new Error(UNAVAILABLE_MESSAGE);
 
-  if (!res.ok) {
-    throw new Error(
-      "Envoi indisponible pour le moment — écris plutôt sur Instagram ou Genius en attendant.",
-    );
-  }
+  const { error } = await supabase.from("contact_messages").insert(payload);
+  if (error) throw new Error(UNAVAILABLE_MESSAGE);
 }
