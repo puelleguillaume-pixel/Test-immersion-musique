@@ -12,7 +12,9 @@ d'accueil. **Site vitrine, pas une boutique** — rien n'est à vendre ici.
 - **State** : Zustand (préférences audio)
 - **Backend** : Supabase (Postgres) pour le mur des collabs
 - **Emails transactionnels** : webhook Google Apps Script (formulaire de contact/booking)
-- **Hébergement** : Netlify (`netlify.toml` + `public/_redirects`, les deux fournis)
+- **Hébergement** : Netlify (`netlify.toml` + `public/_redirects`, les deux fournis), avec une
+  Netlify Function (`netlify/functions/deezer-preview.js`) pour les extraits audio du mur des
+  collabs — voir la section dédiée plus bas.
 
 ## Démarrage
 
@@ -65,9 +67,21 @@ n'a pas de correspondance fiable trouvée et retombe sur le dégradé généré
 (`src/lib/coverPlaceholder.ts`) — même filet de sécurité si Deezer retire un jour une pochette
 (`onError` sur l'`<img>` dans `CollabTile`). Volontairement non stocké : l'URL d'extrait audio que
 l'API Deezer renvoie aussi, parce qu'elle expire au bout d'environ 15 minutes (lien signé) — la
-coder en dur aurait cassé la lecture peu après le déploiement. Le mur des collabs a le même
-comportement par défaut : sans `audioUrl` par morceau (aucun n'en a pour l'instant), le
-mini-player s'ouvre mais la lecture reste désactivée plutôt que de mentir sur le contenu.
+coder en dur aurait cassé la lecture peu après le déploiement.
+
+### Lecture audio réelle dans le mur des collabs
+
+Chaque crédit porte à la place un `deezerTrackId` (id numérique du morceau sur Deezer, 21/22
+résolus). Au clic sur play dans `WaveformPlayer` (`src/components/audio/`), le composant appelle
+`/.netlify/functions/deezer-preview?id=...` — une Netlify Function qui va chercher côté serveur un
+lien d'extrait frais sur `https://api.deezer.com/track/{id}` et le renvoie au navigateur. Ce détour
+serveur est nécessaire pour deux raisons : l'API Deezer ne renvoie pas d'en-tête
+`Access-Control-Allow-Origin` (un appel direct depuis le navigateur serait bloqué par CORS), et le
+lien qu'elle fournit expire en ~15 minutes, donc il doit être récupéré à la demande plutôt que
+stocké. Si la fonction n'est pas joignable — `npm run dev` classique, ou un dépôt manuel du dossier
+`dist/` sans fonctions — le clic ouvre directement la page du morceau sur Deezer dans un nouvel
+onglet, pour que play fasse toujours quelque chose. Les deux chemins ont été vérifiés (`netlify dev`
+pour la lecture en direct, `npm run dev` seul pour le repli).
 
 Reste en placeholder : `src/data/gallery.ts` (dégradés de couleur en attendant de vraies photos
 studio/scène sur la page Univers — le portrait du hero, lui, est la vraie photo de l'artiste).
@@ -84,6 +98,8 @@ tels quels sans réécrire leurs imports.
 ## Structure
 
 ```
+netlify/
+  functions/   deezer-preview.js — extrait audio frais à la demande (voir plus haut)
 src/
   components/
     hero/        portrait animé du hero (parallaxe souris/scroll + Ken Burns CSS)
@@ -132,9 +148,13 @@ Deux façons, au choix :
 - **Dépôt connecté** (recommandé pour la durée) : connecte ce repo GitHub à Netlify — `netlify.toml`
   configure déjà le build (`npm run build`, publish `dist`) et les redirections SPA. C'est la
   seule option qui permet de renseigner les variables `VITE_*` (Supabase, contact, untitled.stream)
-  depuis l'interface Netlify et de les voir prises en compte au build.
+  depuis l'interface Netlify et de les voir prises en compte au build — et la seule qui déploie
+  aussi `netlify/functions/deezer-preview.js`, donc la seule où les extraits audio du mur des
+  collabs jouent vraiment en direct plutôt que de renvoyer vers Deezer.
 - **Glisser-déposer manuel** (netlify.com/drop) : build en local (`npm run build`) puis dépose le
   dossier `dist/`. `public/_redirects` est copié dedans pour que la navigation entre pages
   fonctionne même sans passer par `netlify.toml`. Dans ce cas, les variables d'environnement
   doivent être définies **avant** le build local (fichier `.env`), puisqu'un dépôt manuel ne
-  déclenche aucun build côté Netlify.
+  déclenche aucun build côté Netlify — et les Netlify Functions ne sont pas disponibles non plus
+  dans ce mode : le mur des collabs reste pleinement fonctionnel, mais play ouvre Deezer dans un
+  nouvel onglet au lieu de lire l'extrait sur place.

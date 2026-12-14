@@ -68,6 +68,7 @@ export function CollabWall({ collabs }: { collabs: Collab[] }) {
                 <WaveformPlayer
                   id={`collab-${selected.id}`}
                   audioUrl={selected.audioUrl}
+                  deezerTrackId={selected.deezerTrackId}
                   seed={selected.artist.length * 17 + (selected.year ?? 0)}
                   className="mt-6"
                 />

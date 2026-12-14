@@ -30,6 +30,10 @@ const DEEZER_COVER = (hash: string) =>
  *
  * Naifos flagged "Biff pas d'love", "Oublie-moi" and "Grands ensembles" as
  * his top credits — ordered first so they lead the wall.
+ *
+ * `deezerTrackId` values were looked up the same way as `coverUrl` (2026-12-14)
+ * and double-checked against each entry's stored cover hash before being kept.
+ * They power the play button's live preview fetch — see WaveformPlayer.tsx.
  */
 export const collabs: Collab[] = [
   {
@@ -40,6 +44,7 @@ export const collabs: Collab[] = [
     role: "Production & composition (avec Neits)",
     accent: ["#ea2630", "#0a0e15"],
     coverUrl: DEEZER_COVER("a85bdb619412f15341d589f18929b563"),
+    deezerTrackId: 3420335871,
     verified: true,
   },
   {
@@ -50,6 +55,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec Nehzia)",
     accent: ["#7fa0c4", "#0a0e15"],
     coverUrl: DEEZER_COVER("c82afe71d51f8220ccd96b53a533f07e"),
+    deezerTrackId: 1902670787,
     verified: true,
   },
   {
@@ -60,6 +66,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec Hufel, P2Wider) · album NI",
     accent: ["#b31620", "#0a0e15"],
     coverUrl: DEEZER_COVER("7b49d51e89ff07824c8c62043775a2ab"),
+    deezerTrackId: 2346119825,
     verified: true,
   },
   {
@@ -70,6 +77,7 @@ export const collabs: Collab[] = [
     role: "Composition & production",
     accent: ["#242f40", "#5e7fa3"],
     coverUrl: DEEZER_COVER("27bd00409fa928d8c6da6033ef4cd2b8"),
+    deezerTrackId: 2006937797,
     verified: true,
   },
   {
@@ -80,6 +88,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec Bankai) · album Instinct",
     accent: ["#5e7fa3", "#1a2433"],
     coverUrl: DEEZER_COVER("642996fb9af4747ddb874b54337066f0"),
+    deezerTrackId: 2495782901,
     verified: true,
   },
   {
@@ -90,6 +99,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec Bankai, Nostra) · album Instinct",
     accent: ["#1a2433", "#b31620"],
     coverUrl: DEEZER_COVER("642996fb9af4747ddb874b54337066f0"),
+    deezerTrackId: 2495782961,
     verified: true,
   },
   {
@@ -100,6 +110,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec Bankai) · album Instinct",
     accent: ["#5e7fa3", "#242f40"],
     coverUrl: DEEZER_COVER("642996fb9af4747ddb874b54337066f0"),
+    deezerTrackId: 2495783001,
     verified: true,
   },
   {
@@ -110,6 +121,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec Théo Well, Bate)",
     accent: ["#b31620", "#5e7fa3"],
     coverUrl: DEEZER_COVER("729ab4c26e413f000c06b09f7bb1cae4"),
+    deezerTrackId: 2564966472,
     verified: true,
   },
   {
@@ -120,6 +132,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec Sousa, Fernand, Keto)",
     accent: ["#7fa0c4", "#242f40"],
     coverUrl: DEEZER_COVER("3bb57fe9db04e2b7bcda030b30e72402"),
+    deezerTrackId: 2655771672,
     verified: true,
   },
   {
@@ -130,6 +143,7 @@ export const collabs: Collab[] = [
     role: "Composition · album MONÊRÊS",
     accent: ["#ea2630", "#242f40"],
     coverUrl: DEEZER_COVER("f8c972e5ad0c9e46194531c3c40d6c23"),
+    deezerTrackId: 2852254122,
     verified: true,
   },
   {
@@ -140,6 +154,7 @@ export const collabs: Collab[] = [
     role: "Composition · album MONÊRÊS",
     accent: ["#f4efe6", "#6e0f14"],
     coverUrl: DEEZER_COVER("f8c972e5ad0c9e46194531c3c40d6c23"),
+    deezerTrackId: 2852254132,
     verified: true,
   },
   {
@@ -150,6 +165,7 @@ export const collabs: Collab[] = [
     role: "Composition · album MONÊRÊS",
     accent: ["#242f40", "#ea2630"],
     coverUrl: DEEZER_COVER("f8c972e5ad0c9e46194531c3c40d6c23"),
+    deezerTrackId: 2852254162,
     verified: true,
   },
   {
@@ -160,6 +176,7 @@ export const collabs: Collab[] = [
     role: "Composition · album HAYATI",
     accent: ["#b31620", "#1a2433"],
     coverUrl: DEEZER_COVER("bbd575b9b81dfab5c6eb8319d898887a"),
+    deezerTrackId: 3437485081,
     verified: true,
   },
   {
@@ -170,6 +187,7 @@ export const collabs: Collab[] = [
     role: "Composition · album HAYATI",
     accent: ["#ea2630", "#5e7fa3"],
     coverUrl: DEEZER_COVER("bbd575b9b81dfab5c6eb8319d898887a"),
+    deezerTrackId: 3437485111,
     verified: true,
   },
   {
@@ -180,6 +198,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec PushK, Giovanni, Loup Millon)",
     accent: ["#5e7fa3", "#ea2630"],
     coverUrl: DEEZER_COVER("a1832f9e4da3c37625a8cb78a9e496dc"),
+    deezerTrackId: 4004703631,
     verified: true,
   },
   {
@@ -190,6 +209,7 @@ export const collabs: Collab[] = [
     role: "Production (avec PushK, Giovanni, Loup Millon)",
     accent: ["#7fa0c4", "#6e0f14"],
     coverUrl: DEEZER_COVER("de78a72d562e3ee052a4a4f73c64331e"),
+    deezerTrackId: 3988188741,
     verified: true,
   },
   {
@@ -200,6 +220,7 @@ export const collabs: Collab[] = [
     role: "Composition (avec Ryuk)",
     accent: ["#b31620", "#7fa0c4"],
     coverUrl: DEEZER_COVER("9c584eac5d9f0c48b7fe8281deaba942"),
+    deezerTrackId: 4319492292,
     verified: true,
   },
   {
@@ -210,6 +231,7 @@ export const collabs: Collab[] = [
     role: "Artiste · 3 versions (trap, acoustique, afrohouse)",
     accent: ["#ea2630", "#f4efe6"],
     coverUrl: DEEZER_COVER("4bdf1824cb2de70c28fd31964a9eba03"),
+    deezerTrackId: 4220850222,
     verified: true,
   },
   {
@@ -219,6 +241,7 @@ export const collabs: Collab[] = [
     role: "Production",
     accent: ["#5e7fa3", "#1a2433"],
     coverUrl: DEEZER_COVER("bd7fafcc3cdf4d4d695373f77cdcf170"),
+    deezerTrackId: 1626014092,
     verified: true,
   },
   {
@@ -237,6 +260,7 @@ export const collabs: Collab[] = [
     role: "Production",
     accent: ["#5e7fa3", "#242f40"],
     coverUrl: DEEZER_COVER("163130c95fafad87a81cb8630be5eca9"),
+    deezerTrackId: 4305115272,
     verified: true,
   },
   {
@@ -246,6 +270,7 @@ export const collabs: Collab[] = [
     role: "Production",
     accent: ["#f4efe6", "#0a0e15"],
     coverUrl: DEEZER_COVER("911bf51a8064bdd544c06d09bf007604"),
+    deezerTrackId: 2165046127,
     verified: true,
   },
 ];
@@ -258,6 +283,7 @@ interface CollabRow {
   role: string;
   accent: string[];
   cover_url: string | null;
+  deezer_track_id: number | null;
   genius_url: string | null;
   audio_url: string | null;
   verified: boolean;
@@ -272,6 +298,7 @@ function rowToCollab(row: CollabRow): Collab {
     role: row.role,
     accent: [row.accent[0] ?? "#5e7fa3", row.accent[1] ?? "#0a0e15"],
     coverUrl: row.cover_url ?? undefined,
+    deezerTrackId: row.deezer_track_id ?? undefined,
     geniusUrl: row.genius_url ?? undefined,
     audioUrl: row.audio_url ?? undefined,
     verified: row.verified,
