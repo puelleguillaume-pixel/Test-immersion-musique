@@ -1,10 +1,10 @@
 # Naifos — site vitrine
 
-Site immersif pour Naifos, pianiste devenu producteur de musique urbaine : hero plein écran sur
-son portrait (le piano est déjà réfléchi dans ses lunettes — animé en parallaxe), piano jouable,
-mur des collabs avec vraies pochettes, univers/à propos, contact & booking, et un CTA vers sa
-bibliothèque de loops (untitled.stream) mis en avant pour les autres beatmakers dès la page
-d'accueil. **Site vitrine, pas une boutique** — rien n'est à vendre ici.
+Site immersif pour Naifos, pianiste, compositeur et producteur de musique urbaine : hero plein
+écran sur son portrait (le piano est déjà réfléchi dans ses lunettes — animé en parallaxe), piano
+jouable, mur des collabs avec vraies pochettes et certifications, contact & booking, et un CTA
+vers sa bibliothèque de loops (untitled.stream) mis en avant pour les autres beatmakers dès la
+page d'accueil. **Site vitrine, pas une boutique** — rien n'est à vendre ici.
 
 ## Stack
 
@@ -38,6 +38,13 @@ Voir `.env.example`.
 | `VITE_CONTACT_WEBHOOK_URL` | URL du webhook Apps Script pour le formulaire de contact/booking. Contrat : `POST { name, email, subject, message } → 200 OK`. |
 | `VITE_INSTAGRAM_HANDLE`, `VITE_GENIUS_URL` | Liens affichés en footer/contact. |
 | `VITE_UNTITLED_STREAM_URL` | Lien vers la bibliothèque de loops de Naifos sur untitled.stream — CTA principal du hero ("Tu es beatmaker ?") et lien en footer. |
+
+Le script `apps-script/contact-webhook.gs` est prêt à déployer tel quel : il reçoit ce POST et
+envoie un email à **naifos.contact@gmail.com** (adresse en dur en haut du fichier,
+`RECEIVING_EMAIL`). Déploiement : coller le fichier dans un nouveau projet sur
+<https://script.google.com>, puis Déployer → Nouveau déploiement → Application Web (exécuter en
+tant que moi, accès : tout le monde) — copier l'URL obtenue dans `VITE_CONTACT_WEBHOOK_URL`.
+Aucun envoi de test n'a été fait sur cette adresse depuis cette session.
 
 ## Supabase
 
@@ -83,9 +90,6 @@ stocké. Si la fonction n'est pas joignable — `npm run dev` classique, ou un d
 onglet, pour que play fasse toujours quelque chose. Les deux chemins ont été vérifiés (`netlify dev`
 pour la lecture en direct, `npm run dev` seul pour le repli).
 
-Reste en placeholder : `src/data/gallery.ts` (dégradés de couleur en attendant de vraies photos
-studio/scène sur la page Univers — le portrait du hero, lui, est la vraie photo de l'artiste).
-
 ### Composants au format shadcn
 
 `src/components/ui/` suit la convention shadcn (un composant = un fichier, style copié-collé plutôt
@@ -106,11 +110,10 @@ src/
     piano/       piano interactif jouable (Web Audio, pas de fichiers son requis)
     audio/       WaveformPlayer, réutilisé par le mur des collabs
     collabs/     mur des collabs
-    about/       galerie photo
     contact/     formulaire de booking
     layout/      footer, curseur custom, toggle son, transitions de page (pas de nav — voir plus bas)
-  pages/         Home, Collabs, Univers, Contact, NotFound
-  data/          seeds + accès Supabase-first (lecture) pour les collabs, + galerie
+  pages/         Home, Collabs, Contact, NotFound
+  data/          seeds + accès Supabase-first (lecture) pour les collabs
   lib/           supabase client, webhook de contact, synthé piano, tempo partagé
   hooks/         usePrefersReducedMotion
   state/         préférences audio (Zustand)
@@ -119,7 +122,7 @@ src/
 ## Choix techniques notables
 
 - **Pas de header** : navigation uniquement via les liens du footer (Accueil/Collaborations/
-  Univers/Contact) et les CTA de chaque page — choix délibéré de l'artiste, pas un oubli.
+  Contact) et les CTA de chaque page — choix délibéré de l'artiste, pas un oubli.
 - **Pas de boutique** : il n'y a jamais eu de panier ni de checkout actifs sur le site public ; le
   catalogue de packs à vendre et l'espace admin qui le gérait ont été retirés entièrement. La
   bibliothèque de loops de Naifos vit sur untitled.stream, pas ici — le site n'y fait que

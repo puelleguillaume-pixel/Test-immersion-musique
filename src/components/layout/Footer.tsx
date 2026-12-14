@@ -11,12 +11,9 @@ export function Footer() {
     <footer className="relative border-t border-ivoire/10 bg-noir px-6 py-16 sm:px-10 lg:px-16">
       <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
-          <Link to="/" className="font-display text-2xl font-bold tracking-[0.2em] text-ivoire">
-            NAIF<span className="text-cuir-bright">O</span>S
-          </Link>
-          <p className="mt-4 max-w-sm text-sm text-brume-pale/70">
-            Pianiste de formation, producteur de musique urbaine. Loops, prods et toplines
-            composés entre deux mondes — le clavier et la rue.
+          <p className="max-w-sm text-sm text-brume-pale/70">
+            Pianiste de formation, compositeur et producteur de musique urbaine. Loops, prods et
+            toplines composés entre deux mondes — le clavier et la rue.
           </p>
         </div>
 
@@ -25,7 +22,6 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm text-ivoire/70">
             <li><Link to="/" className="hover:text-cuir-bright">Accueil</Link></li>
             <li><Link to="/collabs" className="hover:text-cuir-bright">Collaborations</Link></li>
-            <li><Link to="/univers" className="hover:text-cuir-bright">Univers</Link></li>
             <li><Link to="/contact" className="hover:text-cuir-bright">Contact / Booking</Link></li>
           </ul>
         </div>
@@ -62,9 +58,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-ivoire/10 pt-6 text-xs text-brume-soft sm:flex-row sm:items-center">
+      <div className="mt-16 border-t border-ivoire/10 pt-6 text-xs text-brume-soft">
         <p>© {new Date().getFullYear()} Naifos. Tous droits réservés.</p>
-        <p className="font-mono">90 BPM · piano en reflet</p>
       </div>
     </footer>
   );

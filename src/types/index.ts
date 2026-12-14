@@ -17,9 +17,3 @@ export interface Collab {
   audioUrl?: string;
   verified: boolean;
 }
-
-export interface GalleryImage {
-  id: string;
-  caption: string;
-  gradient: [string, string];
-}

@@ -31,7 +31,7 @@ export default function Home() {
             transition={{ duration: beats(1), ease: grooveEase, delay: beats(0.3) }}
             className="mb-4 font-mono text-xs uppercase tracking-[0.35em] text-cuir-bright"
           >
-            Pianiste devenu producteur
+            Pianiste, compositeur & producteur
           </motion.p>
 
           <motion.h1

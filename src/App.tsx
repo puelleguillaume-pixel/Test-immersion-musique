@@ -9,7 +9,6 @@ import { resumeAudio } from "@/lib/audioEngine";
 
 const Home = lazy(() => import("@/pages/Home"));
 const Collabs = lazy(() => import("@/pages/Collabs"));
-const Univers = lazy(() => import("@/pages/Univers"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
@@ -57,7 +56,6 @@ export default function App() {
               <Routes location={location}>
                 <Route path="/" element={<Home />} />
                 <Route path="/collabs" element={<Collabs />} />
-                <Route path="/univers" element={<Univers />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
