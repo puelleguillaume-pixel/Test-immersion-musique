@@ -1,7 +1,5 @@
 const CONTACT_WEBHOOK_URL = import.meta.env.VITE_CONTACT_WEBHOOK_URL;
 
-export const isContactConfigured = Boolean(CONTACT_WEBHOOK_URL);
-
 export interface ContactPayload {
   name: string;
   email: string;
@@ -16,7 +14,7 @@ export interface ContactPayload {
 export async function sendContactMessage(payload: ContactPayload): Promise<void> {
   if (!CONTACT_WEBHOOK_URL) {
     throw new Error(
-      "Le formulaire n'est pas encore connecté (VITE_CONTACT_WEBHOOK_URL manquant).",
+      "Envoi indisponible pour le moment — écris plutôt sur Instagram ou Genius en attendant.",
     );
   }
 

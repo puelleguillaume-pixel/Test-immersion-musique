@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { sendContactMessage, isContactConfigured } from "@/lib/contact";
+import { sendContactMessage } from "@/lib/contact";
 import { Button } from "@/components/ui/Button";
 
 export function BookingForm() {
@@ -87,12 +87,6 @@ export function BookingForm() {
         />
       </label>
 
-      {!isContactConfigured && (
-        <p className="rounded-lg border border-brume/30 bg-brume/10 p-3 text-xs text-brume-pale">
-          Le webhook de contact n'est pas encore configuré (VITE_CONTACT_WEBHOOK_URL). Le formulaire
-          fonctionnera dès qu'il sera renseigné.
-        </p>
-      )}
       {error && <p className="text-xs text-cuir-bright">{error}</p>}
 
       <Button type="submit" disabled={status === "loading"}>
