@@ -10,7 +10,8 @@ page d'accueil. **Site vitrine, pas une boutique** — rien n'est à vendre ici.
 
 - **Frontend** : React 18 + Vite + TypeScript (strict) + Tailwind CSS + Framer Motion
 - **State** : Zustand (préférences audio)
-- **Backend** : Supabase (Postgres) pour le mur des collabs et le formulaire de contact/booking
+- **Backend** : Supabase (Postgres) pour le mur des collabs
+- **Emails transactionnels** : webhook Google Apps Script (formulaire de contact/booking)
 - **Hébergement** : Netlify (`netlify.toml` + `public/_redirects`, les deux fournis), avec une
   Netlify Function (`netlify/functions/deezer-preview.js`) pour les extraits audio du mur des
   collabs — voir la section dédiée plus bas.
@@ -33,23 +34,24 @@ Voir `.env.example`.
 
 | Variable | Rôle |
 | --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Si absentes, le mur des collabs sert `src/data/collabs.ts` et le formulaire de contact affiche un message d'indisponibilité. Une fois renseignées, `getCollabs()` lit la table `collabs` et le formulaire écrit dans `contact_messages` (voir migrations ci-dessous). |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Si absentes, le mur des collabs sert `src/data/collabs.ts`. Une fois renseignées, `getCollabs()` lit la table Supabase (voir migration ci-dessous). |
+| `VITE_CONTACT_WEBHOOK_URL` | URL du webhook Apps Script pour le formulaire de contact/booking. Contrat : `POST { name, email, subject, message } → 200 OK`. |
 | `VITE_INSTAGRAM_HANDLE`, `VITE_GENIUS_URL` | Liens affichés en footer/contact. |
 | `VITE_UNTITLED_STREAM_URL` | Lien vers la bibliothèque de loops de Naifos sur untitled.stream — CTA principal du hero ("Tu es beatmaker ?") et lien en footer. |
 
+Le script `apps-script/contact-webhook.gs` est prêt à déployer tel quel : il reçoit ce POST et
+envoie un email à **naifos.contact@gmail.com** (adresse en dur en haut du fichier,
+`RECEIVING_EMAIL`). Déploiement : coller le fichier dans un nouveau projet sur
+<https://script.google.com>, puis Déployer → Nouveau déploiement → Application Web (exécuter en
+tant que moi, accès : tout le monde) — copier l'URL obtenue dans `VITE_CONTACT_WEBHOOK_URL`.
+Aucun envoi de test n'a été fait sur cette adresse depuis cette session.
+
 ## Supabase
 
-- `supabase/migrations/0001_init.sql` crée la table `collabs`, en lecture publique (RLS). Pour
-  ajouter un crédit : une ligne dans cette table, via le SQL Editor du tableau de bord Supabase ou
-  la CLI — `getCollabs()` retombe sur les seeds locales si Supabase n'est pas configuré ou renvoie
-  une liste vide, donc rien ne casse en attendant.
-- `supabase/migrations/0002_contact_messages.sql` crée la table `contact_messages` — RLS en
-  **écriture seule** pour les visiteurs (`insert` uniquement, jamais de lecture/modif/suppression
-  avec la clé publique du site). Le formulaire (`BookingForm.tsx` → `src/lib/contact.ts`) y insère
-  directement, sans service externe ni webhook. Pour lire les messages reçus : SQL Editor du
-  tableau de bord Supabase (`select * from contact_messages order by created_at desc`), ou la CLI.
-  Il n'y a pas (encore) de notification par email automatique à chaque nouveau message — seule la
-  table se remplit.
+`supabase/migrations/0001_init.sql` crée uniquement la table `collabs`, en lecture publique
+(RLS). Pour ajouter un crédit : une ligne dans cette table, via le SQL Editor du tableau de bord
+Supabase ou la CLI — `getCollabs()` retombe sur les seeds locales si Supabase n'est pas
+configuré ou renvoie une liste vide, donc rien ne casse en attendant.
 
 ## Données de démonstration restantes
 
