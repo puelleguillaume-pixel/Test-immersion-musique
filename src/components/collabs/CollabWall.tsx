@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Collab } from "@/types";
 import { CollabTile } from "./CollabTile";
-import { WaveformPlayer } from "@/components/catalogue/WaveformPlayer";
+import { WaveformPlayer } from "@/components/audio/WaveformPlayer";
 import { beats, grooveEase } from "@/lib/tempo";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 

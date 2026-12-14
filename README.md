@@ -1,93 +1,50 @@
-# Naifos — site vitrine & e-commerce
+# Naifos — site vitrine
 
 Site immersif pour Naifos, pianiste devenu producteur de musique urbaine : hero plein écran sur
-son portrait (piano en reflet dans les lunettes, animé en parallaxe), piano jouable, catalogue de
-loops/prods/toplines avec panier et checkout, mur des collabs avec vraies pochettes, univers/à
-propos, contact & booking.
+son portrait (le piano est déjà réfléchi dans ses lunettes — animé en parallaxe), piano jouable,
+mur des collabs avec vraies pochettes, univers/à propos, contact & booking, et un CTA vers sa
+bibliothèque de loops (untitled.stream) mis en avant pour les autres beatmakers dès la page
+d'accueil. **Site vitrine, pas une boutique** — rien n'est à vendre ici.
 
 ## Stack
 
 - **Frontend** : React 18 + Vite + TypeScript (strict) + Tailwind CSS + Framer Motion
-- **State** : Zustand (panier, préférences audio)
-- **Backend** : Supabase (Postgres + Storage) pour le catalogue et les collabs
-- **Emails transactionnels & paiement** : webhook Google Apps Script (checkout + contact)
-- **Hébergement** : Netlify (`netlify.toml` fourni)
+- **State** : Zustand (préférences audio)
+- **Backend** : Supabase (Postgres) pour le mur des collabs
+- **Emails transactionnels** : webhook Google Apps Script (formulaire de contact/booking)
+- **Hébergement** : Netlify (`netlify.toml` + `public/_redirects`, les deux fournis)
 
 ## Démarrage
 
 ```bash
 npm install
-cp .env.example .env   # puis renseigner les variables (voir ci-dessous)
+cp .env.example .env   # puis renseigner les variables (voir ci-dessous) — rien n'est obligatoire
 npm run dev
 ```
 
-Le site fonctionne **sans aucune variable d'environnement configurée** : le catalogue et le mur
-des collabs se chargent depuis les données locales (`src/data/`), le panier fonctionne en
-localStorage, et le checkout/contact affichent un message clair indiquant qu'ils ne sont pas
-encore branchés plutôt que de planter.
-
-### ⚠️ Vérification du build non exécutée dans cette session
-
-Cet environnement d'exécution a bloqué l'accès réseau à `registry.npmjs.org` (politique
-d'égress de la session, refus explicite — pas une erreur de configuration). Je n'ai donc pas pu
-lancer `npm install` / `npm run build` / le serveur de dev ici pour vérifier la compilation ou
-tester dans un navigateur. Le code a été relu manuellement (types, imports, cohérence des
-props) et plusieurs bugs réels ont été corrigés pendant cette relecture, mais **il faut lancer
-`npm install && npm run build` dans un environnement avec accès réseau (poste local, CI,
-build Netlify) avant la mise en prod**, et remonter toute erreur résiduelle.
+Le site fonctionne **sans aucune variable d'environnement configurée** : le mur des collabs se
+charge depuis les données locales (`src/data/collabs.ts`), et le formulaire de contact affiche un
+message clair indiquant qu'il n'est pas encore branché plutôt que de planter silencieusement.
 
 ## Variables d'environnement
 
-Voir `.env.example`. Rien n'est obligatoire pour développer en local :
+Voir `.env.example`.
 
 | Variable | Rôle |
 | --- | --- |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Si absentes, le site sert le catalogue/collabs depuis `src/data/`. Une fois renseignées, `getPacks()` / `getCollabs()` lisent les tables Supabase (voir migration ci-dessous). |
-| `VITE_CHECKOUT_WEBHOOK_URL` | URL du webhook Apps Script qui crée la session de paiement (Stripe recommandé) et déclenche l'email avec le lien de téléchargement. Contrat : `POST { email, items, total } → { url }`. |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Si absentes, le mur des collabs sert `src/data/collabs.ts`. Une fois renseignées, `getCollabs()` lit la table Supabase (voir migration ci-dessous). |
 | `VITE_CONTACT_WEBHOOK_URL` | URL du webhook Apps Script pour le formulaire de contact/booking. Contrat : `POST { name, email, subject, message } → 200 OK`. |
 | `VITE_INSTAGRAM_HANDLE`, `VITE_GENIUS_URL` | Liens affichés en footer/contact. |
-| `VITE_UNTITLED_STREAM_URL` | Lien vers la bibliothèque de loops de Naifos sur untitled.stream — affiché en footer et en bannière sur `/catalogue`. |
+| `VITE_UNTITLED_STREAM_URL` | Lien vers la bibliothèque de loops de Naifos sur untitled.stream — CTA principal du hero ("Tu es beatmaker ?") et lien en footer. |
 
 ## Supabase
 
-`supabase/migrations/0001_init.sql` crée les tables `packs`, `collabs`, `orders`, `order_items`,
-`contact_messages` avec RLS (lecture publique sur `packs`/`collabs`, écriture réservée au rôle
-service — utilisé par le webhook Apps Script ou une edge function, jamais depuis le client).
-`supabase/migrations/0002_admin_catalogue.sql` ajoute les policies d'écriture pour l'espace
-artiste (voir ci-dessous) et crée le bucket de stockage `pack-audio`.
+`supabase/migrations/0001_init.sql` crée uniquement la table `collabs`, en lecture publique
+(RLS). Pour ajouter un crédit : une ligne dans cette table, via le SQL Editor du tableau de bord
+Supabase ou la CLI — `getCollabs()` retombe sur les seeds locales si Supabase n'est pas
+configuré ou renvoie une liste vide, donc rien ne casse en attendant.
 
-Pour ajouter un nouveau pack : soit une ligne dans la table Supabase, soit — plus simple —
-directement depuis `/admin` une fois le projet connecté. `getPacks()` / `getCollabs()` retombent
-sur les seeds locales uniquement si Supabase n'est pas configuré ou renvoie une liste vide.
-
-## Espace artiste (`/admin`)
-
-Page de gestion du catalogue en libre-service, pour que Naifos ajoute/modifie/supprime ses packs
-(prix inclus) et dépose ses fichiers audio sans toucher au code. Lien discret en bas de page
-("Espace artiste"), protégé par Supabase Auth.
-
-**Mise en service (une fois) :**
-
-1. Crée un projet Supabase, renseigne `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`.
-2. Applique les deux migrations SQL (`supabase/migrations/0001_init.sql` puis `0002_admin_catalogue.sql`) — via le SQL Editor du tableau de bord Supabase, ou la CLI Supabase.
-3. **Désactive les inscriptions publiques** : Authentication → Providers → Email → décocher
-   "Allow new users to sign up". Les policies d'écriture du catalogue autorisent n'importe quel
-   compte authentifié — sans cette étape, n'importe qui pourrait s'inscrire et modifier le
-   catalogue.
-4. Crée le compte de l'artiste : Authentication → Users → Add user (email + mot de passe).
-5. Va sur `/admin`, connecte-toi. Le catalogue Supabase est vide au départ — les 8 packs de
-   démo restent visibles tant qu'aucune ligne n'existe dans la table `packs` (comportement de
-   secours habituel), donc la première étape sur `/admin` est d'ajouter les vrais packs.
-
-**Utilisation :** "Nouveau pack" ouvre un formulaire — titre, type, BPM, tonalité, mood, tags,
-deux couleurs de cover, fichier audio (upload direct vers Supabase Storage, durée détectée
-automatiquement), et le prix des 4 licences (MP3/WAV/Trackout/Exclusivité) modifiable
-individuellement. "Modifier" sur un pack existant réutilise le même formulaire ; "Supprimer"
-demande une confirmation. Les filtres du catalogue public (mood, tonalité, BPM) se recalculent
-automatiquement à partir de ce qui existe réellement, donc un pack ajouté avec un nouveau mood
-ou un nouveau BPM est immédiatement filtrable sans toucher au code.
-
-## ⚠️ Données de démonstration restantes
+## Données de démonstration restantes
 
 `src/data/collabs.ts` contient 22 crédits compositeur/producteur (+ "Mauvais état", son propre
 titre en tant qu'artiste), fournis directement par l'artiste en deux temps : une capture d'écran
@@ -108,7 +65,12 @@ n'a pas de correspondance fiable trouvée et retombe sur le dégradé généré
 (`src/lib/coverPlaceholder.ts`) — même filet de sécurité si Deezer retire un jour une pochette
 (`onError` sur l'`<img>` dans `CollabTile`). Volontairement non stocké : l'URL d'extrait audio que
 l'API Deezer renvoie aussi, parce qu'elle expire au bout d'environ 15 minutes (lien signé) — la
-coder en dur aurait cassé la lecture peu après le déploiement.
+coder en dur aurait cassé la lecture peu après le déploiement. Le mur des collabs a le même
+comportement par défaut : sans `audioUrl` par morceau (aucun n'en a pour l'instant), le
+mini-player s'ouvre mais la lecture reste désactivée plutôt que de mentir sur le contenu.
+
+Reste en placeholder : `src/data/gallery.ts` (dégradés de couleur en attendant de vraies photos
+studio/scène sur la page Univers — le portrait du hero, lui, est la vraie photo de l'artiste).
 
 ### Composants au format shadcn
 
@@ -119,54 +81,60 @@ ré-exporte le `cn` du projet (`src/lib/cn.ts`) sous le nom que ces composants a
 convention (`@/lib/utils`), pour que de nouveaux composants shadcn puissent être copiés-collés
 tels quels sans réécrire leurs imports.
 
-Reste en placeholder : `src/data/gallery.ts` (dégradés de couleur en attendant de vraies photos
-studio/scène/portraits). Les packs du catalogue de démo (`src/data/packs.ts`) n'ont pas de
-fichier audio — une fois `/admin` en service (voir plus bas), l'upload s'y fait directement ; en
-attendant, chaque lecteur affiche un aperçu visuel généré et le bouton play reste désactivé
-plutôt que de mentir sur le contenu. Le mur des collabs a le même comportement : sans `audioUrl`
-par morceau (pas encore gérable depuis `/admin`, à ajouter en base si besoin), le mini-player
-s'ouvre mais la lecture reste désactivée.
-
 ## Structure
 
 ```
 src/
   components/
-    hero/        portrait animé du hero (parallaxe souris/scroll + Ken Burns CSS, voir plus bas)
+    hero/        portrait animé du hero (parallaxe souris/scroll + Ken Burns CSS)
     piano/       piano interactif jouable (Web Audio, pas de fichiers son requis)
-    catalogue/   grille de packs, waveform, filtres, panier, licences
+    audio/       WaveformPlayer, réutilisé par le mur des collabs
     collabs/     mur des collabs
     about/       galerie photo
     contact/     formulaire de booking
-    admin/       espace artiste — connexion + formulaire de gestion du catalogue
-    layout/      navbar, footer, curseur custom, toggle son, transitions de page
-  pages/         Home, Catalogue, Collabs, Univers, Contact, Admin, NotFound
-  data/          seeds + accès Supabase-first (lecture + écriture) pour packs/collabs/galerie
-  lib/           supabase client, checkout/contact webhooks, synthé piano, tempo partagé, slugify
-  hooks/         useAuth (session Supabase), usePrefersReducedMotion
-  state/         panier (Zustand + localStorage), préférences audio
+    layout/      footer, curseur custom, toggle son, transitions de page (pas de nav — voir plus bas)
+  pages/         Home, Collabs, Univers, Contact, NotFound
+  data/          seeds + accès Supabase-first (lecture) pour les collabs, + galerie
+  lib/           supabase client, webhook de contact, synthé piano, tempo partagé
+  hooks/         usePrefersReducedMotion
+  state/         préférences audio (Zustand)
 ```
 
 ## Choix techniques notables
 
+- **Pas de header** : navigation uniquement via les liens du footer (Accueil/Collaborations/
+  Univers/Contact) et les CTA de chaque page — choix délibéré de l'artiste, pas un oubli.
+- **Pas de boutique** : il n'y a jamais eu de panier ni de checkout actifs sur le site public ; le
+  catalogue de packs à vendre et l'espace admin qui le gérait ont été retirés entièrement. La
+  bibliothèque de loops de Naifos vit sur untitled.stream, pas ici — le site n'y fait que
+  pointer, en clair, dès le haut de la page d'accueil, pour les autres beatmakers.
 - **Piano en reflet** : le hero utilise le portrait de l'artiste (`public/images/naifos-portrait.webp`)
   plutôt qu'une scène abstraite — le piano y est déjà réfléchi dans les lunettes, donc l'idée du
-  brief ("le piano n'est jamais montré brut, seulement réfléchi") y est réalisée littéralement.
-  `AnimatedPortrait` (`src/components/hero/`) l'anime : une couche gère la parallaxe
-  souris/scroll (translation, Framer Motion), une autre le zoom Ken Burns continu (CSS, classe
-  `animate-kenburns`) — deux transforms séparés pour qu'ils ne s'écrasent jamais l'un l'autre.
-  `usePrefersReducedMotion` fige les deux. (Le site utilisait avant une scène Three.js procédurale
-  pour la même idée ; la dépendance a été retirée avec elle — ~470 Ko de JS en moins.)
+  brief d'origine ("le piano n'est jamais montré brut, seulement réfléchi") y est réalisée
+  littéralement. `AnimatedPortrait` (`src/components/hero/`) l'anime : une couche gère la
+  parallaxe souris/scroll (translation, Framer Motion), une autre le zoom Ken Burns continu (CSS,
+  classe `animate-kenburns`) — deux transforms séparés pour qu'ils ne s'écrasent jamais l'un
+  l'autre. `usePrefersReducedMotion` fige les deux. (Le site utilisait avant une scène Three.js
+  procédurale pour la même idée ; la dépendance a été retirée avec elle.)
 - **Tempo partagé** (`src/lib/tempo.ts`) : toutes les transitions (pages, reveals, hovers) sont
   dérivées d'un BPM unique (90) pour que la navigation ait un groove cohérent plutôt que des
   durées CSS arbitraires.
 - **Piano jouable sans assets audio** : `src/lib/audioEngine.ts` synthétise les notes en Web
   Audio (deux oscillateurs + reverb par convolution) — le piano est jouable immédiatement, sans
-  attendre de vrais samples. Remplaçable par de vrais one-shots plus tard si besoin.
+  attendre de vrais samples.
 - **Aucun autoplay** : le son ambiant et les extraits ne démarrent que sur clic explicite
   (`SoundToggle`, `WaveformPlayer`).
 
 ## Déploiement (Netlify)
 
-`netlify.toml` est fourni (build `npm run build`, publish `dist`, redirect SPA). Renseigner les
-variables d'environnement `VITE_*` dans les paramètres du site Netlify.
+Deux façons, au choix :
+
+- **Dépôt connecté** (recommandé pour la durée) : connecte ce repo GitHub à Netlify — `netlify.toml`
+  configure déjà le build (`npm run build`, publish `dist`) et les redirections SPA. C'est la
+  seule option qui permet de renseigner les variables `VITE_*` (Supabase, contact, untitled.stream)
+  depuis l'interface Netlify et de les voir prises en compte au build.
+- **Glisser-déposer manuel** (netlify.com/drop) : build en local (`npm run build`) puis dépose le
+  dossier `dist/`. `public/_redirects` est copié dedans pour que la navigation entre pages
+  fonctionne même sans passer par `netlify.toml`. Dans ce cas, les variables d'environnement
+  doivent être définies **avant** le build local (fichier `.env`), puisqu'un dépôt manuel ne
+  déclenche aucun build côté Netlify.

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { sendContactMessage, isContactConfigured } from "@/lib/checkout";
+import { sendContactMessage, isContactConfigured } from "@/lib/contact";
 import { Button } from "@/components/ui/Button";
 
 export function BookingForm() {

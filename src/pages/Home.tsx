@@ -2,18 +2,18 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { AnimatedPortrait } from "@/components/hero/AnimatedPortrait";
 import { InteractivePiano } from "@/components/piano/InteractivePiano";
-import { WaveformPlayer } from "@/components/catalogue/WaveformPlayer";
-import { PackCard } from "@/components/catalogue/PackCard";
 import { CollabTile } from "@/components/collabs/CollabTile";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { LinkButton } from "@/components/ui/Button";
+import { LinkButton, buttonClasses } from "@/components/ui/Button";
 import { Marquee } from "@/components/ui/Marquee";
-import { packs } from "@/data/packs";
 import { collabs } from "@/data/collabs";
 import { beats, grooveEase } from "@/lib/tempo";
 
-const featured = packs.slice(0, 3);
+const UNTITLED_STREAM_URL =
+  import.meta.env.VITE_UNTITLED_STREAM_URL ??
+  "https://untitled.stream/library/project/ctYqUIrTeQMvWQE98W7c9";
+
 const featuredCollabs = collabs.slice(0, 4);
 
 export default function Home() {
@@ -59,27 +59,27 @@ export default function Home() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: beats(1), ease: grooveEase, delay: beats(1.2) }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-10"
           >
-            <LinkButton to="/catalogue">Explorer le catalogue</LinkButton>
-            <Link
-              to="/collabs"
-              className="font-display text-sm uppercase tracking-wide text-ivoire/70 underline decoration-cuir-bright/50 underline-offset-4 hover:text-ivoire"
-            >
-              Voir les collaborations
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: beats(1), delay: beats(1.6) }}
-            className="mt-12 max-w-md"
-          >
-            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-brume-soft">
-              Extrait — {featured[0].title}
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-brume-soft">
+              Tu es beatmaker ?
             </p>
-            <WaveformPlayer id="hero-featured" audioUrl={featured[0].audioUrl} seed={featured[0].waveformSeed} />
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href={UNTITLED_STREAM_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+                className={buttonClasses("primary", "md")}
+              >
+                Toutes mes loops — untitled.stream
+              </a>
+              <Link
+                to="/collabs"
+                className="font-display text-sm uppercase tracking-wide text-ivoire/70 underline decoration-cuir-bright/50 underline-offset-4 hover:text-ivoire"
+              >
+                Voir les collaborations
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -100,29 +100,11 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      {/* Featured packs */}
-      <Section
-        kicker="Catalogue"
-        title="Loops, prods & toplines"
-        description="Une sélection — le catalogue complet se filtre par BPM, tonalité, mood et type."
-      >
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((pack, i) => (
-            <PackCard key={pack.id} pack={pack} index={i} />
-          ))}
-        </div>
-        <Reveal className="mt-10 text-center" delay={0.3}>
-          <LinkButton to="/catalogue" variant="outline">
-            Voir tout le catalogue
-          </LinkButton>
-        </Reveal>
-      </Section>
-
       {/* Collabs preview */}
       <Section
         kicker="Discographie"
         title="Le mur des collabs"
-        description="Une partie des crédits Genius de Naifos — cliquer une vignette ouvre le morceau."
+        description="Une partie des crédits de Naifos — cliquer une vignette ouvre le morceau."
         className="bg-noir-soft/40"
       >
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
