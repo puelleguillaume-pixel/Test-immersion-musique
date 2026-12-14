@@ -35,7 +35,7 @@ export default function Collabs() {
         >
           <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
             <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-cuir-bright">
-              {seedCollabs.length} crédits compositeur / producteur
+              {seedCollabs.length} crédits compositeur, producteur
             </p>
             <h1 className="max-w-lg font-display text-3xl font-semibold leading-tight text-ivoire sm:text-4xl">
               Le piano de Naifos, dans les prods des autres.

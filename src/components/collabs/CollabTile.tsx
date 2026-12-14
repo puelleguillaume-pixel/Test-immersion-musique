@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import type { Collab } from "@/types";
 import { beats, grooveEase } from "@/lib/tempo";
 import { CertificationBadge } from "./CertificationBadge";
+import { usePreviewAudio } from "@/hooks/usePreviewAudio";
+import { cn } from "@/lib/cn";
 
 interface CollabTileProps {
   collab: Collab;
@@ -14,21 +16,33 @@ interface CollabTileProps {
 export function CollabTile({ collab, index, onHover, onSelect }: CollabTileProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const showCover = Boolean(collab.coverUrl) && !imgFailed;
+  const { playing, loading, canPlay, toggle, audioProps } = usePreviewAudio({
+    id: `tile-${collab.id}`,
+    audioUrl: collab.audioUrl,
+    deezerTrackId: collab.deezerTrackId,
+  });
 
   return (
-    <motion.button
-      type="button"
+    <motion.div
+      role="button"
+      tabIndex={0}
       onMouseEnter={() => onHover(collab)}
       onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(collab)}
       onBlur={() => onHover(null)}
       onClick={() => onSelect(collab)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(collab);
+        }
+      }}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
       transition={{ duration: beats(0.8), ease: grooveEase, delay: beats((index % 6) * 0.1) }}
       whileHover={{ y: -6 }}
-      className="group relative aspect-square overflow-hidden rounded-xl border border-ivoire/10 text-left"
+      className="group relative aspect-square cursor-pointer overflow-hidden rounded-xl border border-ivoire/10 text-left"
       style={{
         background: `linear-gradient(155deg, ${collab.accent[0]}22, ${collab.accent[1]})`,
       }}
@@ -63,11 +77,35 @@ export function CollabTile({ collab, index, onHover, onSelect }: CollabTileProps
         <p className="mt-1 font-display text-base font-semibold text-ivoire">{collab.artist}</p>
         <p className="text-sm text-ivoire/70">{collab.track}</p>
       </div>
-      <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-ivoire/20 opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" className="text-ivoire">
-          <path d="M1 0.5 11 6 1 11.5Z" />
-        </svg>
-      </div>
-    </motion.button>
+      <button
+        type="button"
+        disabled={!canPlay || loading}
+        onClick={(e) => {
+          e.stopPropagation();
+          toggle();
+        }}
+        aria-label={playing ? "Mettre en pause" : "Écouter l'aperçu"}
+        title={canPlay ? undefined : "Aperçu audio à venir"}
+        className={cn(
+          "absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur transition-opacity",
+          canPlay ? "border-ivoire/20 text-ivoire" : "border-ivoire/10 text-ivoire/25",
+          playing ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100",
+        )}
+      >
+        {loading ? (
+          <span className="h-3 w-3 animate-spin rounded-full border-2 border-ivoire/30 border-t-ivoire" />
+        ) : playing ? (
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <rect x="1" width="4" height="12" />
+            <rect x="7" width="4" height="12" />
+          </svg>
+        ) : (
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M1 0.5 11 6 1 11.5Z" />
+          </svg>
+        )}
+      </button>
+      {canPlay && <audio {...audioProps} />}
+    </motion.div>
   );
 }
