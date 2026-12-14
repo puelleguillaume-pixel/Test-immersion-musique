@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { Footer } from "@/components/layout/Footer";
-import { CustomCursor } from "@/components/layout/CustomCursor";
+import { IntroScreen } from "@/components/intro/IntroScreen";
 import { SoundToggle } from "@/components/layout/SoundToggle";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { resumeAudio } from "@/lib/audioEngine";
@@ -46,7 +46,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen">
       <div className="grain-overlay" />
-      <CustomCursor />
+      <IntroScreen />
       <SoundToggle />
 
       <main>

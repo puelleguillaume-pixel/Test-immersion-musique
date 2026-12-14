@@ -132,7 +132,8 @@ src/
     audio/       WaveformPlayer, réutilisé par le mur des collabs
     collabs/     mur des collabs
     contact/     formulaire de booking
-    layout/      footer, curseur custom, toggle son, transitions de page (pas de nav — voir plus bas)
+    layout/      footer, toggle son, transitions de page (pas de nav — voir plus bas)
+    intro/       écran d'entrée (une fois par session)
   pages/         Home, Collabs, Contact, NotFound
   data/          seeds + accès Supabase-first (lecture) pour les collabs
   lib/           supabase client, webhook de contact, synthé piano, tempo partagé

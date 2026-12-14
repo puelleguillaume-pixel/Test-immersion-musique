@@ -73,10 +73,3 @@
     scrollbar-width: none;
   }
 }
-
-/* custom cursor hidden on touch */
-@media (hover: hover) and (pointer: fine) {
-  .cursor-ready {
-    cursor: none;
-  }
-}
