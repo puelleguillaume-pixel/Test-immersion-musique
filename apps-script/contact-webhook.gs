@@ -2,7 +2,7 @@
 // puis Déployer → Nouveau déploiement → Type "Application Web" → Exécuter en tant que : Moi,
 // Qui a accès : Tout le monde. Copier l'URL obtenue dans VITE_CONTACT_WEBHOOK_URL.
 // Reçoit un POST JSON { name, email, subject, message } et envoie un email à RECEIVING_EMAIL.
-const RECEIVING_EMAIL = "naifos.contact@gmail.com";
+const RECEIVING_EMAIL = "nicoomtg@gmail.com";
 
 function doPost(e) {
   try {
