@@ -19,7 +19,7 @@ export function CollabWall({ collabs }: { collabs: Collab[] }) {
       {!reduced && (
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute -inset-x-10 -inset-y-16 -z-10 rounded-[3rem] opacity-40 blur-3xl"
+          className="pointer-events-none absolute -inset-x-5 -inset-y-16 -z-10 rounded-[3rem] opacity-40 blur-3xl sm:-inset-x-10"
           animate={{
             background: `radial-gradient(circle at 30% 30%, ${ambient.accent[0]}55, transparent 60%), radial-gradient(circle at 70% 70%, ${ambient.accent[1]}55, transparent 60%)`,
           }}
