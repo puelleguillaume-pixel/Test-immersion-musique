@@ -1,5 +1,3 @@
-const CONTACT_WEBHOOK_URL = import.meta.env.VITE_CONTACT_WEBHOOK_URL;
-
 export interface ContactPayload {
   name: string;
   email: string;
@@ -7,24 +5,29 @@ export interface ContactPayload {
   message: string;
 }
 
+function encodeForm(data: Record<string, string>): string {
+  return Object.keys(data)
+    .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`)
+    .join("&");
+}
+
 /**
- * Posts to the Google Apps Script webhook behind the booking/contact form.
- * The script is expected to accept this JSON body and respond 2xx.
+ * Submits via Netlify's built-in form handling — no external service or API
+ * key needed. Netlify intercepts this POST at the edge because of the
+ * static mirror form in index.html (see the comment there), stores the
+ * submission, and emails it per the site's Forms notification settings in
+ * the Netlify dashboard.
  */
 export async function sendContactMessage(payload: ContactPayload): Promise<void> {
-  if (!CONTACT_WEBHOOK_URL) {
-    throw new Error(
-      "Envoi indisponible pour le moment — écris plutôt sur Instagram ou Genius en attendant.",
-    );
-  }
-
-  const res = await fetch(CONTACT_WEBHOOK_URL, {
+  const res = await fetch("/", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: encodeForm({ "form-name": "booking", "bot-field": "", ...payload }),
   });
 
   if (!res.ok) {
-    throw new Error("Envoi impossible pour le moment.");
+    throw new Error(
+      "Envoi indisponible pour le moment — écris plutôt sur Instagram ou Genius en attendant.",
+    );
   }
 }

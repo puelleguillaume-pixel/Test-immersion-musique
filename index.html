@@ -19,6 +19,27 @@
   </head>
   <body class="bg-noir text-ivoire antialiased">
     <div id="root"></div>
+
+    <!--
+      Static mirror of BookingForm's fields, never shown or touched by React.
+      Netlify's build-time bot parses this raw HTML (it can't see the React
+      form, which only exists at runtime) to register "booking" as a site
+      form — that's what makes Netlify Forms actually intercept the real
+      form's submissions. Field names must match src/lib/contact.ts exactly.
+    -->
+    <form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <select name="subject">
+        <option>Booking</option>
+        <option>Commande de prod sur-mesure</option>
+        <option>Presse / média</option>
+        <option>Autre</option>
+      </select>
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

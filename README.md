@@ -11,10 +11,10 @@ page d'accueil. **Site vitrine, pas une boutique** — rien n'est à vendre ici.
 - **Frontend** : React 18 + Vite + TypeScript (strict) + Tailwind CSS + Framer Motion
 - **State** : Zustand (préférences audio)
 - **Backend** : Supabase (Postgres) pour le mur des collabs
-- **Emails transactionnels** : webhook Google Apps Script (formulaire de contact/booking)
 - **Hébergement** : Netlify (`netlify.toml` + `public/_redirects`, les deux fournis), avec une
   Netlify Function (`netlify/functions/deezer-preview.js`) pour les extraits audio du mur des
-  collabs — voir la section dédiée plus bas.
+  collabs — voir la section dédiée plus bas. Le formulaire de contact/booking passe par Netlify
+  Forms (natif, pas de service externe) — voir plus bas.
 
 ## Démarrage
 
@@ -25,8 +25,10 @@ npm run dev
 ```
 
 Le site fonctionne **sans aucune variable d'environnement configurée** : le mur des collabs se
-charge depuis les données locales (`src/data/collabs.ts`), et le formulaire de contact affiche un
-message clair indiquant qu'il n'est pas encore branché plutôt que de planter silencieusement.
+charge depuis les données locales (`src/data/collabs.ts`). Le formulaire de contact, lui, passe
+par Netlify Forms et n'a besoin d'aucune variable (voir ci-dessous) — il ne fonctionne
+simplement pas en local avec `npm run dev` (Netlify Forms n'intercepte que les déploiements réels),
+affichant alors un message clair plutôt que de planter silencieusement.
 
 ## Variables d'environnement
 
@@ -35,16 +37,21 @@ Voir `.env.example`.
 | Variable | Rôle |
 | --- | --- |
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Si absentes, le mur des collabs sert `src/data/collabs.ts`. Une fois renseignées, `getCollabs()` lit la table Supabase (voir migration ci-dessous). |
-| `VITE_CONTACT_WEBHOOK_URL` | URL du webhook Apps Script pour le formulaire de contact/booking. Contrat : `POST { name, email, subject, message } → 200 OK`. |
 | `VITE_INSTAGRAM_HANDLE`, `VITE_GENIUS_URL` | Liens affichés en footer/contact. |
 | `VITE_UNTITLED_STREAM_URL` | Lien vers la bibliothèque de loops de Naifos sur untitled.stream — CTA principal du hero ("Tu es beatmaker ?") et lien en footer. |
 
-Le script `apps-script/contact-webhook.gs` est prêt à déployer tel quel : il reçoit ce POST et
-envoie un email à **naifos.contact@gmail.com** (adresse en dur en haut du fichier,
-`RECEIVING_EMAIL`). Déploiement : coller le fichier dans un nouveau projet sur
-<https://script.google.com>, puis Déployer → Nouveau déploiement → Application Web (exécuter en
-tant que moi, accès : tout le monde) — copier l'URL obtenue dans `VITE_CONTACT_WEBHOOK_URL`.
-Aucun envoi de test n'a été fait sur cette adresse depuis cette session.
+## Formulaire de contact (Netlify Forms)
+
+Pas de service externe ni de clé API : le formulaire (`BookingForm.tsx`) poste directement sur
+Netlify Forms (`src/lib/contact.ts`), que Netlify détecte via le formulaire miroir statique et
+caché dans `index.html` (mêmes noms de champs — Netlify scanne le HTML construit au déploiement,
+il ne voit jamais le vrai formulaire React). Chaque soumission arrive dans l'onglet **Forms** du
+site sur le dashboard Netlify.
+
+Seule étape manuelle restante, côté dashboard Netlify (aucun déploiement de code requis) :
+**Site settings → Notifications → Forms → Add notification → Email notification**, puis renseigner
+**naifos.contact@gmail.com**. Sans ça, les messages arrivent quand même dans l'onglet Forms, mais
+sans email de notification.
 
 ## Supabase
 
