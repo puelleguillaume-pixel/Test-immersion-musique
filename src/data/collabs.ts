@@ -10,8 +10,12 @@ const DEEZER_COVER = (hash: string) =>
  * 1. A screenshot of the "Chansons populaires" section of
  *    https://genius.com/artists/Naifos, provided directly by the artist
  *    (2026-08-15) — kept for the tracks below not covered by source 2:
- *    Kaneki, Niro "Tous les jours", Yaro, Béné (FRA). No release year was
- *    visible for these, so `year` is left unset rather than guessed.
+ *    Kaneki, Yaro, Béné (FRA). No release year was visible for these, so
+ *    `year` is left unset rather than guessed. (A fourth track from this
+ *    screenshot, listed there as Niro "Tous les jours", turned out to be
+ *    the same song as "Niro – Everyday" below, just under its French
+ *    working title — merged into that entry on 2026-12-15 rather than
+ *    kept as a separate, cover-less duplicate.)
  * 2. A fuller, dated discography researched across Deezer/Qobuz/Apple
  *    Music/YouTube composer/producer credits, provided by the artist
  *    (2026-12-12) — used for everything else, including richer co-writer
@@ -21,12 +25,9 @@ const DEEZER_COVER = (hash: string) =>
  *    public, unauthenticated search API (2026-12-14) and point straight at
  *    Deezer's own cover-art CDN — these are official artwork, hotlinked
  *    rather than copied/rehosted, exactly how any embed/widget references
- *    them. One track ("Tous les jours") didn't turn up a confident match
- *    and is left without a cover — `CollabTile`/the corridor fall back to
- *    the accent gradient whenever `coverUrl` is missing. Deezer's *preview
- *    audio* URLs are short-lived signed links (~15 min) and were
- *    deliberately NOT hardcoded here for that reason — only the (stable,
- *    unsigned) cover-art URLs are stored.
+ *    them. Deezer's *preview audio* URLs are short-lived signed links
+ *    (~15 min) and were deliberately NOT hardcoded here for that reason —
+ *    only the (stable, unsigned) cover-art URLs are stored.
  *
  * Naifos flagged "Biff pas d'love", "Oublie-moi" and "Grands ensembles" as
  * his top credits — ordered first so they lead the wall.
@@ -257,15 +258,6 @@ export const collabs: Collab[] = [
     coverUrl: DEEZER_COVER("bd7fafcc3cdf4d4d695373f77cdcf170"),
     deezerTrackId: 1626014092,
     certification: "Or",
-    verified: true,
-  },
-  {
-    id: "c-tous-les-jours",
-    artist: "Niro",
-    track: "Tous les jours",
-    role: "Production",
-    accent: ["#b31620", "#5e7fa3"],
-    // no confident Deezer match found — falls back to the accent gradient
     verified: true,
   },
   {
