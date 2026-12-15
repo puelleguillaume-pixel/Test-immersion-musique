@@ -46,6 +46,21 @@ const DEEZER_COVER = (hash: string) =>
  * SNEP ni dans les rapports Certifications Export du CNM au moment de la
  * vérification, probablement parce qu'elle n'y est pas encore remontée.
  * Aucun autre titre du mur n'a de certification confirmée à ce jour.
+ *
+ * 4. Neuf titres supplémentaires (2026-12-15), fournis par l'artiste via deux
+ *    liens YouTube ("Milla", "Mon enfer") puis une capture d'écran d'une liste
+ *    de crédits compositeur ("Tu sais pas", "Papillon" [Elh Kmer], "Oublie-moi
+ *    (Aydas Remix)", "Caméléon", "Autotuné", "Sans remède", "Dans la loc").
+ *    Rôle confirmé par l'artiste : composition, pour l'ensemble du lot.
+ *    `deezerTrackId`/`coverUrl` cherchés et vérifiés individuellement contre
+ *    l'API Deezer, sauf "Dans la loc" (Sasso) : aucune correspondance trouvée
+ *    (cohérent avec le statut "non sorti" indiqué sur la capture) — pas de
+ *    cover, repli sur le dégradé d'accent comme pour tout titre sans
+ *    `coverUrl`. Trois autres titres mentionnés par l'artiste dans la même
+ *    conversation ("Boussole", un titre impliquant "Hala Gara"/Nabi/Kichta,
+ *    "Courage" de Dmalamusik) n'ont pas pu être identifiés avec confiance et
+ *    ont été volontairement laissés de côté sur sa demande plutôt que de
+ *    risquer un mauvais crédit.
  */
 export const collabs: Collab[] = [
   {
@@ -96,6 +111,17 @@ export const collabs: Collab[] = [
     verified: true,
   },
   {
+    id: "c-oublie-moi-aydas-remix",
+    artist: "Emkal",
+    track: "Oublie-moi (Aydas Remix)",
+    year: 2023,
+    role: "Composition",
+    accent: ["#1a2433", "#ea2630"],
+    coverUrl: DEEZER_COVER("ef87585fd9d20c37c4a9c932f3c3c6ac"),
+    deezerTrackId: 2099226877,
+    verified: true,
+  },
+  {
     id: "c-softo-intro",
     artist: "Softo",
     track: "Intro",
@@ -126,6 +152,17 @@ export const collabs: Collab[] = [
     accent: ["#5e7fa3", "#242f40"],
     coverUrl: DEEZER_COVER("642996fb9af4747ddb874b54337066f0"),
     deezerTrackId: 2495783001,
+    verified: true,
+  },
+  {
+    id: "c-softo-tu-sais-pas",
+    artist: "Softo",
+    track: "Tu sais pas",
+    year: 2023,
+    role: "Composition",
+    accent: ["#242f40", "#7fa0c4"],
+    coverUrl: DEEZER_COVER("455904d82c4a1b971e2bf0f6c20216fc"),
+    deezerTrackId: 2154989257,
     verified: true,
   },
   {
@@ -203,6 +240,81 @@ export const collabs: Collab[] = [
     accent: ["#ea2630", "#5e7fa3"],
     coverUrl: DEEZER_COVER("bbd575b9b81dfab5c6eb8319d898887a"),
     deezerTrackId: 3437485111,
+    verified: true,
+  },
+  {
+    id: "c-elhkmer-papillon",
+    artist: "Elh Kmer",
+    track: "Papillon",
+    year: 2022,
+    role: "Composition",
+    accent: ["#6e0f14", "#f4efe6"],
+    coverUrl: DEEZER_COVER("69d0605694b2d07ebd9e68341897f024"),
+    deezerTrackId: 1895976387,
+    verified: true,
+  },
+  {
+    id: "c-elhkmer-milla",
+    artist: "Elh Kmer",
+    track: "Milla",
+    year: 2024,
+    role: "Composition",
+    accent: ["#b31620", "#242f40"],
+    coverUrl: DEEZER_COVER("80fd0add97740d4a12ed33eeb2db1119"),
+    deezerTrackId: 2847391042,
+    verified: true,
+  },
+  {
+    id: "c-boitenoire-mon-enfer",
+    artist: "Boîte Noire feat. Da Uzi",
+    track: "Mon Enfer",
+    year: 2025,
+    role: "Composition",
+    accent: ["#0a0e15", "#ea2630"],
+    coverUrl: DEEZER_COVER("9a652a21230d0db6a51d272bd56d0272"),
+    deezerTrackId: 3590249901,
+    verified: true,
+  },
+  {
+    id: "c-zakaria-cameleon",
+    artist: "Zakaria Springer",
+    track: "Caméléon",
+    year: 2024,
+    role: "Composition",
+    accent: ["#7fa0c4", "#0a0e15"],
+    coverUrl: DEEZER_COVER("f61b39a5beb987f1fa1126af14fa8770"),
+    deezerTrackId: 2783370892,
+    verified: true,
+  },
+  {
+    id: "c-jayel-autotune",
+    artist: "Jayel",
+    track: "Autotuné",
+    year: 2024,
+    role: "Composition · album Trend",
+    accent: ["#ea2630", "#1a2433"],
+    coverUrl: DEEZER_COVER("90ba0e323fdba9db5243bec3f5a6ab9d"),
+    deezerTrackId: 3022533651,
+    verified: true,
+  },
+  {
+    id: "c-jayel-sans-remede",
+    artist: "Jayel",
+    track: "Sans remède",
+    year: 2023,
+    role: "Composition · album Puzzle",
+    accent: ["#c7dcef", "#0a0e15"],
+    coverUrl: DEEZER_COVER("59313c862e0c4b91461197b59b36a315"),
+    deezerTrackId: 2574059402,
+    verified: true,
+  },
+  {
+    id: "c-sasso-dans-la-loc",
+    artist: "Sasso",
+    track: "Dans la loc",
+    role: "Composition",
+    accent: ["#5e7fa3", "#6e0f14"],
+    // not yet released — no confident Deezer match, falls back to the accent gradient
     verified: true,
   },
   {
