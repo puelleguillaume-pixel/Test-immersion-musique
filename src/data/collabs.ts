@@ -61,6 +61,12 @@ const DEEZER_COVER = (hash: string) =>
  *    "Courage" de Dmalamusik) n'ont pas pu être identifiés avec confiance et
  *    ont été volontairement laissés de côté sur sa demande plutôt que de
  *    risquer un mauvais crédit.
+ * 5. Correction de l'artiste (2026-12-19), sur demande directe : le featuring
+ *    sur "Papillon" (Elh Kmer) est "Nakah" — non listé comme contributeur
+ *    côté Deezer (fréquent pour un featuring peu médiatisé), mais ajouté sur
+ *    la foi de l'artiste lui-même plutôt que de la métadonnée publique. Le
+ *    doublon de titre avec l'autre "Papillon" du mur (Romsii feat. Moha MMZ)
+ *    a été résolu en retirant ce dernier, sur demande.
  */
 export const collabs: Collab[] = [
   {
@@ -244,7 +250,7 @@ export const collabs: Collab[] = [
   },
   {
     id: "c-elhkmer-papillon",
-    artist: "Elh Kmer",
+    artist: "Elh Kmer feat. Nakah",
     track: "Papillon",
     year: 2022,
     role: "Composition",
@@ -326,17 +332,6 @@ export const collabs: Collab[] = [
     accent: ["#5e7fa3", "#ea2630"],
     coverUrl: DEEZER_COVER("a1832f9e4da3c37625a8cb78a9e496dc"),
     deezerTrackId: 4004703631,
-    verified: true,
-  },
-  {
-    id: "c-romsii-papillon",
-    artist: "Romsii feat. Moha MMZ",
-    track: "Papillon",
-    year: 2026,
-    role: "Production (avec PushK, Giovanni, Loup Millon)",
-    accent: ["#7fa0c4", "#6e0f14"],
-    coverUrl: DEEZER_COVER("de78a72d562e3ee052a4a4f73c64331e"),
-    deezerTrackId: 3988188741,
     verified: true,
   },
   {
