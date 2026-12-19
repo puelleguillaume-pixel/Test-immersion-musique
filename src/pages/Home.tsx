@@ -10,10 +10,6 @@ import { Marquee } from "@/components/ui/Marquee";
 import { collabs } from "@/data/collabs";
 import { beats, grooveEase } from "@/lib/tempo";
 
-const UNTITLED_STREAM_URL =
-  import.meta.env.VITE_UNTITLED_STREAM_URL ??
-  "https://untitled.stream/library/project/ctYqUIrTeQMvWQE98W7c9";
-
 const featuredCollabs = collabs.slice(0, 4);
 
 export default function Home() {
@@ -61,22 +57,8 @@ export default function Home() {
             transition={{ duration: beats(1), ease: grooveEase, delay: beats(1.2) }}
             className="mt-10"
           >
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.3em] text-brume-soft">
-              Tu es beatmaker ?
-            </p>
             <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={UNTITLED_STREAM_URL}
-                target="_blank"
-                rel="noreferrer noopener"
-                className={buttonClasses("primary", "md")}
-              >
-                Toutes mes loops — untitled.stream
-              </a>
-              <Link
-                to="/collabs"
-                className="font-display text-sm uppercase tracking-wide text-ivoire/70 underline decoration-cuir-bright/50 underline-offset-4 hover:text-ivoire"
-              >
+              <Link to="/collabs" className={buttonClasses("primary", "md")}>
                 Voir les collaborations
               </Link>
             </div>

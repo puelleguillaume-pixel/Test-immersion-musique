@@ -2,9 +2,6 @@ import { Link } from "react-router-dom";
 
 const instagram = import.meta.env.VITE_INSTAGRAM_HANDLE ?? "__naifos";
 const genius = import.meta.env.VITE_GENIUS_URL ?? "https://genius.com/artists/Naifos";
-const untitledStream =
-  import.meta.env.VITE_UNTITLED_STREAM_URL ??
-  "https://untitled.stream/library/project/ctYqUIrTeQMvWQE98W7c9";
 
 export function Footer() {
   return (
@@ -13,7 +10,7 @@ export function Footer() {
         <div>
           <p className="max-w-sm text-sm text-brume-pale/70">
             Pianiste de formation, compositeur et producteur de musique urbaine. Loops, prods et
-            toplines composés entre deux mondes — le clavier et la rue.
+            toplines composés entre deux mondes.
           </p>
         </div>
 
@@ -29,16 +26,6 @@ export function Footer() {
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-brume-soft">Réseaux</p>
           <ul className="mt-4 space-y-2 text-sm text-ivoire/70">
-            <li>
-              <a
-                href={untitledStream}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="font-semibold text-cuir-bright hover:text-ivoire"
-              >
-                untitled.stream — toutes les loops
-              </a>
-            </li>
             <li>
               <a
                 href={`https://instagram.com/${instagram}`}

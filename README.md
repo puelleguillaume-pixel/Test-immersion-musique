@@ -37,7 +37,6 @@ Voir `.env.example`.
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Si absentes, le mur des collabs sert `src/data/collabs.ts`. Une fois renseignées, `getCollabs()` lit la table Supabase (voir migration ci-dessous). |
 | `VITE_CONTACT_WEBHOOK_URL` | URL du webhook Apps Script pour le formulaire de contact/booking. Contrat : `POST { name, email, subject, message } → 200 OK`. |
 | `VITE_INSTAGRAM_HANDLE`, `VITE_GENIUS_URL` | Liens affichés en footer/contact. |
-| `VITE_UNTITLED_STREAM_URL` | Lien vers la bibliothèque de loops de Naifos sur untitled.stream — CTA principal du hero ("Tu es beatmaker ?") et lien en footer. |
 
 Le script `apps-script/contact-webhook.gs` est prêt à déployer tel quel : il reçoit ce POST et
 envoie un email à **nicoomtg@gmail.com** (adresse en dur en haut du fichier,

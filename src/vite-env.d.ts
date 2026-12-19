@@ -6,7 +6,6 @@ interface ImportMetaEnv {
   readonly VITE_CONTACT_WEBHOOK_URL?: string;
   readonly VITE_INSTAGRAM_HANDLE?: string;
   readonly VITE_GENIUS_URL?: string;
-  readonly VITE_UNTITLED_STREAM_URL?: string;
 }
 
 interface ImportMeta {
