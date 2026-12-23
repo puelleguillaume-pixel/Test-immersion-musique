@@ -39,7 +39,7 @@ Voir `.env.example`.
 | `VITE_INSTAGRAM_HANDLE`, `VITE_GENIUS_URL` | Liens affichés en footer/contact. |
 
 Le script `apps-script/contact-webhook.gs` est prêt à déployer tel quel : il reçoit ce POST et
-envoie un email à **nicoomtg@gmail.com** (adresse en dur en haut du fichier,
+envoie un email à **naifos.contact@gmail.com** (adresse en dur en haut du fichier,
 `RECEIVING_EMAIL`). Déploiement : coller le fichier dans un nouveau projet sur
 <https://script.google.com>, puis Déployer → Nouveau déploiement → Application Web (exécuter en
 tant que moi, accès : tout le monde) — copier l'URL obtenue dans `VITE_CONTACT_WEBHOOK_URL`.
