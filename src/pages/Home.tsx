@@ -67,7 +67,7 @@ export default function Home() {
       </section>
 
       <Marquee
-        items={["LOOPS", "COMPOSITION", "PIANO", "TRAP", "DRILL", "93 BPM"]}
+        items={["LOOPS", "COMPOSITION", "PIANO", "TRAP", "DRILL"]}
         className="border-y border-ivoire/10 bg-noir-soft py-4"
       />
 

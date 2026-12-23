@@ -26,7 +26,9 @@ const NOTES: PianoNote[] = [
   { note: "A#", octave: 4, kind: "black", keyBinding: "7", label: "7" },
   { note: "B", octave: 4, kind: "white", keyBinding: "u", label: "U" },
   { note: "C", octave: 5, kind: "white", keyBinding: "i", label: "I" },
+  { note: "C#", octave: 5, kind: "black", keyBinding: "9", label: "9" },
   { note: "D", octave: 5, kind: "white", keyBinding: "o", label: "O" },
+  { note: "D#", octave: 5, kind: "black", keyBinding: "0", label: "0" },
   { note: "E", octave: 5, kind: "white", keyBinding: "p", label: "P" },
 ];
 
