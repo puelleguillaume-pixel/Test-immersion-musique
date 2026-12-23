@@ -68,7 +68,7 @@ export function BookingForm() {
           className="w-full rounded-lg border border-ivoire/20 bg-noir-soft px-4 py-3 text-sm text-ivoire outline-none focus:border-cuir-bright"
         >
           <option>Booking</option>
-          <option>Commande de prod sur-mesure</option>
+          <option>Commande de composition sur-mesure</option>
           <option>Presse / média</option>
           <option>Autre</option>
         </select>

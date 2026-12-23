@@ -38,7 +38,7 @@ export default function Home() {
           >
             Le piano, vu <span className="text-outline">en reflet.</span>
             <br />
-            La prod, comme <span className="text-cuir-bright">signature.</span>
+            La composition, comme <span className="text-cuir-bright">signature.</span>
           </motion.h1>
 
           <motion.p
@@ -47,7 +47,7 @@ export default function Home() {
             transition={{ duration: beats(1), ease: grooveEase, delay: beats(0.9) }}
             className="mt-6 max-w-lg text-brume-pale/90"
           >
-            Naifos compose des loops, prods et toplines pour la scène rap française — un pont
+            Naifos compose des loops et des mélodies pour la scène rap française — un pont
             entre la formation classique et la culture urbaine, jamais l'un sans l'autre.
           </motion.p>
 
@@ -67,7 +67,7 @@ export default function Home() {
       </section>
 
       <Marquee
-        items={["LOOPS", "PRODS", "TOPLINES", "PIANO", "TRAP", "DRILL", "93 BPM"]}
+        items={["LOOPS", "COMPOSITION", "PIANO", "TRAP", "DRILL", "93 BPM"]}
         className="border-y border-ivoire/10 bg-noir-soft py-4"
       />
 
@@ -108,7 +108,7 @@ export default function Home() {
             Un projet, un morceau, une date ?
           </h2>
           <p className="max-w-md text-brume-pale/80">
-            Booking, prods sur-mesure, presse — parlons-en.
+            Booking, compositions sur-mesure, presse — parlons-en.
           </p>
           <LinkButton to="/contact">Contact &amp; booking</LinkButton>
         </Reveal>

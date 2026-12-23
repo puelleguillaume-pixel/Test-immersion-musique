@@ -10,7 +10,7 @@ export default function Contact() {
     <Section
       kicker="Contact"
       title="Booking & collaborations"
-      description="Pour une date, une prod sur-mesure ou une demande presse — un message suffit."
+      description="Pour une date, une composition sur-mesure ou une demande presse — un message suffit."
     >
       <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <Reveal>
@@ -36,7 +36,7 @@ export default function Contact() {
             </div>
             <p className="max-w-sm text-sm text-brume-pale/70">
               Réponse sous 48h en général. Pour un booking, précise la date et le lieu ; pour une
-              prod sur-mesure, précise le mood, le BPM et une référence si tu en as une.
+              composition sur-mesure, précise le mood, le BPM et une référence si tu en as une.
             </p>
           </div>
         </Reveal>

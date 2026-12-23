@@ -9,8 +9,8 @@ export function Footer() {
       <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <p className="max-w-sm text-sm text-brume-pale/70">
-            Pianiste de formation, compositeur et producteur de musique urbaine. Loops, prods et
-            toplines composés entre deux mondes.
+            Pianiste de formation, compositeur et producteur de musique urbaine. Loops et
+            compositions nés entre deux mondes.
           </p>
         </div>
 
