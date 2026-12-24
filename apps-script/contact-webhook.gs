@@ -2,7 +2,14 @@
 // puis Déployer → Nouveau déploiement → Type "Application Web" → Exécuter en tant que : Moi,
 // Qui a accès : Tout le monde. Copier l'URL obtenue dans VITE_CONTACT_WEBHOOK_URL.
 // Reçoit un POST JSON { name, email, subject, message } et envoie un email à RECEIVING_EMAIL.
+//
+// IMPORTANT : SENDER_EMAIL doit être configuré comme alias "Envoyer en tant que" vérifié
+// dans les paramètres Gmail du compte qui exécute ce script (Paramètres → Comptes et
+// importation → Envoyer des e-mails en tant que), sinon GmailApp.sendEmail échoue avec
+// une erreur "Invalid from address" et le formulaire de contact semblera cassé.
 const RECEIVING_EMAIL = "naifos.contact@gmail.com";
+const SENDER_EMAIL = "naifos.contact@gmail.com";
+const SENDER_NAME = "Naifos";
 const SITE_URL = "https://naifos.netlify.app";
 
 function doPost(e) {
@@ -13,13 +20,17 @@ function doPost(e) {
     const subject = (data.subject || "Nouveau message").toString().trim();
     const message = (data.message || "").toString().trim();
 
-    MailApp.sendEmail({
-      to: RECEIVING_EMAIL,
-      replyTo: email || undefined,
-      subject: `[Site Naifos] ${subject}`,
-      body: `Nom : ${name}\nEmail : ${email}\nSujet : ${subject}\n\n${message}`,
-      htmlBody: buildHtmlEmail({ name, email, subject, message }),
-    });
+    GmailApp.sendEmail(
+      RECEIVING_EMAIL,
+      `[Site Naifos] ${subject}`,
+      `Nom : ${name}\nEmail : ${email}\nSujet : ${subject}\n\n${message}`,
+      {
+        from: SENDER_EMAIL,
+        name: SENDER_NAME,
+        replyTo: email || undefined,
+        htmlBody: buildHtmlEmail({ name, email, subject, message }),
+      },
+    );
 
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
       ContentService.MimeType.JSON,
